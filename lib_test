@@ -65,7 +65,7 @@ local Metrics = {
 }
 
 local Themes = {
-	BlobMin = {
+	["Slate Blue"] = {
 		Background = RGB(42, 44, 52), Tab = RGB(48, 50, 58), Outline = RGB(65, 68, 80), Inline = RGB(56, 58, 68),
 		Text = RGB(232, 234, 245), InactiveText = RGB(126, 130, 148), Accent = RGB(113, 159, 226), Element = RGB(54, 57, 68),
 		Gradient = RGB(172, 187, 209), Shadow = RGB(0, 0, 0), HoveredElement = RGB(72, 77, 90),
@@ -220,8 +220,36 @@ Themes["Slate Light"] = {
 for _, theme in Themes do
 	theme.Outline = theme.Outline:Lerp(theme.Text, 0.05)
 end
+
+-- app/globals.css: surface, page, input, text, muted, accent, line over surface.
+-- Register after the legacy outline adjustment to preserve the website's contrast.
+local DEFAULT_THEME = "BobloScript"
+local Site = { Ink = RGB(19, 21, 27), Status = {} }
+function Site.palette(name, surface, page, field, text, muted, accent, line, danger, warning)
+	Themes[name] = {
+		Background = surface, Tab = page, Inline = surface, Element = field,
+		Text = text, InactiveText = muted, Accent = accent, Outline = line,
+		HoveredElement = field:Lerp(text, 0.06), Shadow = RGB(0, 0, 0),
+		Gradient = RGB(255, 255, 255), -- neutral multiplier for flat surfaces
+	}
+	Site.Status[name] = { Danger = danger, Warning = warning, Light = name == "BobloScript Light" }
+end
+Site.palette(DEFAULT_THEME,
+	RGB(18, 19, 23), RGB(15, 17, 20), RGB(33, 36, 44), RGB(246, 247, 248), RGB(165, 171, 187),
+	RGB(40, 215, 181), RGB(42, 43, 46), RGB(255, 77, 94), RGB(250, 213, 137))
+Site.palette("BobloScript Light",
+	RGB(255, 255, 255), RGB(230, 232, 236), RGB(238, 239, 242), RGB(23, 26, 33), RGB(75, 84, 108),
+	RGB(15, 174, 152), RGB(216, 217, 219), RGB(193, 31, 48), RGB(157, 107, 7))
+Site.palette("BobloScript Winter",
+	RGB(23, 28, 26), RGB(15, 18, 17), RGB(34, 42, 39), RGB(239, 238, 235), RGB(185, 181, 166),
+	RGB(133, 205, 173), RGB(49, 54, 50), RGB(255, 77, 94), RGB(242, 186, 108))
+
+-- Existing BlobMin scripts still resolve the brand palette.
+Themes.BlobMin = Themes[DEFAULT_THEME]
+
 local ThemeOrder = {
-	"Crimson", "BlobMin", "Afterglow", "Ember", "Sunset", "Sakura Drift", "Rose Pine", "Neon Mirage", "Obsidian", "Catppuccin",
+	DEFAULT_THEME, "BobloScript Light", "BobloScript Winter",
+	"Crimson", "Slate Blue", "Afterglow", "Ember", "Sunset", "Sakura Drift", "Rose Pine", "Neon Mirage", "Obsidian", "Catppuccin",
 	"Dracula", "Tokyo Night", "Midnight", "Lavender Haze", "Nord", "Frostbite", "Abyss", "Aurora", "Lagoon", "Emerald",
 	"Volt", "Gruvbox", "Copper Dust", "Mocha", "Graphite", "Monochrome", "Porcelain", "Slate Light", "Mint Frost", "Rosewater",
 }
@@ -244,7 +272,23 @@ local Fonts = {
 local FontOrder = { "Inter", "Builder Sans", "Roboto", "Montserrat", "Source Sans Pro", "Ubuntu", "Nunito", "Arimo" }
 local WeightOrder = { "Regular", "Medium", "SemiBold", "Bold" }
 
-local Current = table.clone(Themes["Sakura Drift"])
+local Current = table.clone(Themes[DEFAULT_THEME])
+local siteColors = Site.Status[DEFAULT_THEME]
+function Site.use(name)
+	if name == "BlobMin" or not Themes[name] then name = DEFAULT_THEME end
+	siteColors = Site.Status[name]
+	for key, value in Themes[name] do Current[key] = value end
+	return name
+end
+function Site.onAccent()
+	return siteColors and Site.Ink or Current.Text
+end
+function Site.selection()
+	return siteColors and Current.Background:Lerp(Current.Accent, 0.12) or Current.Inline
+end
+function Site.danger()
+	return siteColors and siteColors.Danger or RGB(235, 95, 95)
+end
 local Casing = "Normal"
 local FontFamily = INTER
 local NoAssets = false
@@ -253,9 +297,9 @@ local BodyWeight = Enum.FontWeight.SemiBold
 local NotifyPlacements = { "Top Left", "Top Right", "Bottom Left", "Bottom Right" }
 local NotifyTypes = {
 	Info = { Title = "Info", Icon = "status-info", Color = function() return Current.Accent end, Duration = 4 },
-	Success = { Title = "Success", Icon = "status-success", Color = function() return RGB(112, 205, 132) end, Duration = 4 },
-	Warning = { Title = "Warning", Icon = "status-warning", Color = function() return RGB(240, 180, 70) end, Duration = 5 },
-	Error = { Title = "Error", Icon = "status-error", Color = function() return RGB(235, 95, 95) end, Duration = 6 },
+	Success = { Title = "Success", Icon = "status-success", Color = function() return siteColors and Current.Accent or RGB(112, 205, 132) end, Duration = 4 },
+	Warning = { Title = "Warning", Icon = "status-warning", Color = function() return siteColors and siteColors.Warning or RGB(240, 180, 70) end, Duration = 5 },
+	Error = { Title = "Error", Icon = "status-error", Color = Site.danger, Duration = 6 },
 }
 
 local Presets = {
@@ -1188,10 +1232,14 @@ local function makeIcon(parent, name, size, color, hole, props)
 	return icon
 end
 
-local function interactive(target, base, hover, press, handle)
+local function interactive(target, base, hover, press, handle, primary)
 	local state = { Hover = false, Press = false }
 	local source = handle or target
 	bind(target, "BackgroundColor3", function()
+		if primary and siteColors then
+			local blend = state.Press and 0.2 or (state.Hover and 0.1 or 0)
+			return Current.Accent:Lerp(Current.Inline, blend)
+		end
 		if state.Press and press then return Current[press] end
 		if state.Hover then return Current[hover or "HoveredElement"] end
 		return Current[base]
@@ -1844,7 +1892,7 @@ function Section:Toggle(options)
 	}, item.Frame)
 	addGradient(track)
 	local knob = new("Frame", {
-		Bg = function() return toggle.Value and Current.Text or Current.InactiveText end,
+		Bg = function() return toggle.Value and Site.onAccent() or Current.InactiveText end,
 		Size = Offset(Metrics.ToggleKnob, Metrics.ToggleKnob), Radius = FULL,
 	}, track)
 	addSlot(item, track, Metrics.ToggleW, Metrics.ToggleH, 0)
@@ -2813,7 +2861,7 @@ function Section:_settingsControl(item, options, hooks)
 			}, row)
 			addGradient(track)
 			local knob = new("Frame", {
-				Bg = function() return control.Enabled and Current.Text or Current.InactiveText end,
+				Bg = function() return control.Enabled and Site.onAccent() or Current.InactiveText end,
 				Size = Offset(Metrics.ToggleKnob, Metrics.ToggleKnob), Radius = FULL,
 			}, track)
 			table.insert(controls, row)
@@ -2877,9 +2925,9 @@ function Section:Button(options)
 	local item = self:_item(Metrics.ButtonH, "Button", options.Name)
 	local win = self.Window
 	local button = new("TextButton", { Position = Offset(1, 1), Size = Dim2(1, -2, 0, Metrics.ButtonH - 2), Radius = Metrics.Radius, Border = "Outline", BackgroundTransparency = 0 }, item.Frame)
-	interactive(button, "Element", "HoveredElement", "Inline")
+	interactive(button, "Element", "HoveredElement", "Inline", nil, options.Primary)
 	addGradient(button)
-	local _, setWidth = centeredLabel(button, trackWidth(win), { Text = options.Name, TextSize = 13, RowH = Metrics.ButtonH - 2 })
+	local _, setWidth = centeredLabel(button, trackWidth(win), { Text = options.Name, Fg = options.Primary and Site.onAccent or "Text", Weight = options.Primary and Enum.FontWeight.Bold or nil, TextSize = 13, RowH = Metrics.ButtonH - 2 })
 	local object = { Item = item, Instance = button, Callback = options.Callback }
 
 	local function resize(extra)
@@ -3196,7 +3244,7 @@ function Tab:Section(options)
 		return hovering and Current.Text or Current.Text:Lerp(Current.InactiveText, 0.3)
 	end
 	local arrowColor = function() return hovering and Current.Text or Current.InactiveText end
-	local icon = makeIcon(header, options.Icon or "cube", 16, titleColor, "Element", { Position = Offset(10, center - 8) })
+	local icon = makeIcon(header, options.Icon or "cube", 16, function() return siteColors and not siteColors.Light and Current.Accent or titleColor() end, "Element", { Position = Offset(10, center - 8) })
 	local title = label(header, {
 		Text = options.Name, X = 34, Right = 34, Y = center - 8, Fg = titleColor, Truncate = Enum.TextTruncate.AtEnd,
 	})
@@ -3407,8 +3455,11 @@ function Window:Tab(options)
 	tab.Fader = newFader(button)
 	local hovering = false
 	local isActive = function() return self.CurrentTab == tab end
-	local color = function() return (isActive() or hovering) and Current.Text or Current.InactiveText end
-	local hole = function() return isActive() and Current.Inline or Current.Background end
+	local color = function()
+		if siteColors and not siteColors.Light and isActive() then return Current.Accent end
+		return (isActive() or hovering) and Current.Text or Current.InactiveText
+	end
+	local hole = function() return isActive() and Site.selection() or Current.Background end
 	tab.Icon = makeIcon(button, options.Icon or "cube", 16, color, hole, { Position = Offset(6, 6) })
 	tab.Label = label(button, { Text = options.Name, X = 33, TextSize = 13, RowH = Metrics.TabH, Fg = color, Right = 6, Truncate = Enum.TextTruncate.AtEnd })
 	tab.LabelY = tab.Label.Position.Y.Offset
@@ -3499,7 +3550,7 @@ function Window:SetHotkeyActive(object, active)
 				AnchorPoint = Vec2(1, 0), Position = Dim2(1, -9, 0, 7), Size = Offset(20, 10), Radius = FULL, Border = "Outline",
 			}, frame)
 			local knob = new("Frame", {
-				Bg = function() return owner.Value and Current.Text or Current.InactiveText end,
+				Bg = function() return owner.Value and Site.onAccent() or Current.InactiveText end,
 				Position = Offset(2, 2), Size = Offset(6, 6), Radius = FULL,
 			}, track)
 			local hit = new("TextButton", { Size = Dim2(1, 0, 1, 0), ZIndex = 2 }, frame)
@@ -3731,10 +3782,10 @@ function Window:Notify(options, typeName)
 end
 
 function Window:ApplyTheme(name, silent)
-	local theme = Themes[name]
-	if not theme then return end
-	for key, value in theme do Current[key] = value end
+	if not Themes[name] then return end
+	name = Site.use(name)
 	self.ThemeName = name
+	if self.ThemeDropdown and self.ThemeDropdown.Value ~= name then self.ThemeDropdown:Set(name, true) end
 	local hidden = {}
 	for _, tab in self.Tabs do
 		if tab ~= self.CurrentTab then
@@ -4012,7 +4063,7 @@ function Window:_buildKeybindMenu()
 		}, row)
 		addGradient(track)
 		local knob = new("Frame", {
-			Bg = function() return isOn() and Current.Text or Current.InactiveText end,
+			Bg = function() return isOn() and Site.onAccent() or Current.InactiveText end,
 			Size = Offset(Metrics.ToggleKnob, Metrics.ToggleKnob), Radius = FULL,
 		}, track)
 		table.insert(controls, row)
@@ -4036,9 +4087,9 @@ function Window:_buildKeybindMenu()
 	local pill = new("Frame", { Bg = "Accent", Size = Offset(half - 2, rowH - 2), Position = Offset(pad + half + gap + 1, pad + 1), Radius = Metrics.Radius, Border = "Outline" }, body)
 	addGradient(pill)
 	local onToggle = new("TextButton", { Position = Offset(pad, pad), Size = Offset(half, rowH), ZIndex = 2 }, body)
-	centeredLabel(onToggle, half, { Text = "On Toggle", RowH = rowH })
+	local toggleText = centeredLabel(onToggle, half, { Fg = function() return menu.Target and menu.Target.Mode ~= "Hold" and Site.onAccent() or Current.Text end, Text = "On Toggle", RowH = rowH })
 	local onHold = new("TextButton", { Position = Offset(pad + half + gap, pad), Size = Offset(half, rowH), ZIndex = 2 }, body)
-	centeredLabel(onHold, half, { Text = "On Hold", RowH = rowH })
+	local holdText = centeredLabel(onHold, half, { Fg = function() return menu.Target and menu.Target.Mode == "Hold" and Site.onAccent() or Current.Text end, Text = "On Hold", RowH = rowH })
 	local reset = new("TextButton", { Position = Offset(pad + 1, pad + rowH + gap + 1), Size = Offset(inner - 2, rowH - 2), Radius = Metrics.Radius, Border = "Outline", BackgroundTransparency = 0 }, body)
 	interactive(reset, "Element")
 	addGradient(reset)
@@ -4054,6 +4105,8 @@ function Window:_buildKeybindMenu()
 		if not target then return end
 		local x = target.Mode == "Hold" and pad + half + gap or pad
 		place(pill, "Position", Offset(x + 1, pad + 1), animated, "Knob")
+		refresh(toggleText, animated and "Fast" or false)
+		refresh(holdText, animated and "Fast" or false)
 	end
 	onToggle.MouseButton1Click:Connect(function()
 		if menu.Target then menu.Target.Mode = "Toggle"; menu.Paint(true) end
@@ -4846,7 +4899,7 @@ function Window:BuildSettings(tab)
 		listbox:SetOptions(names)
 		autoloadList:SetOptions(names)
 	end
-	profiles:Button({ Name = "Create", Callback = function()
+	profiles:Button({ Name = "Create", Primary = true, Callback = function()
 		local name = nameBox.Instance.Text
 		if name == "" then self:Notify("Enter a config name first.", "Warning"); return end
 		self:SaveConfig(name)
@@ -4927,7 +4980,7 @@ function Window:BuildSettings(tab)
 	menu:Button({ Name = "Unload interface", NoSave = true, Callback = function() self:Close() end })
 
 	local theming = tab:Section({ Name = "Theming", Icon = "palette", Side = 2 })
-	theming:Dropdown({ Name = "Theme", Options = ThemeOrder, Default = self.ThemeName, MaxRows = 11, Early = true, Callback = function(value) self:ApplyTheme(value, self.Restoring) end })
+	self.ThemeDropdown = theming:Dropdown({ Name = "Theme", Options = ThemeOrder, Default = self.ThemeName, MaxRows = 11, Early = true, Callback = function(value) self:ApplyTheme(value, self.Restoring) end })
 	theming:Dropdown({ Name = "Casing", Options = Casings, Default = Casing, Callback = function(value) self:SetCasing(value, self.Restoring) end })
 	theming:Divider()
 	for _, pair in ThemeKeys do
@@ -5009,10 +5062,10 @@ end
 
 function Section:Changelog(options)
 	local colors = {
-		Added = function() return RGB(112, 205, 132) end,
+		Added = function() return siteColors and Current.Accent or RGB(112, 205, 132) end,
 		Improved = function() return Current.Accent end,
-		Fixed = function() return RGB(240, 180, 70) end,
-		Removed = function() return RGB(235, 95, 95) end,
+		Fixed = function() return siteColors and siteColors.Warning or RGB(240, 180, 70) end,
+		Removed = Site.danger,
 	}
 	for _, entry in options.Entries or {} do
 		local item = self:_item(60, "Changelog", entry.Version, false)
@@ -5452,7 +5505,7 @@ local function headerButton(parent, iconName, x, hoverColor)
 	bind(button, "BackgroundColor3", function() return hovering and Current.Inline or Current.Tab end)
 	local icon = makeIcon(button, iconName, 14, function()
 		if not hovering then return Current.InactiveText end
-		return hoverColor or Current.Text
+		return hoverColor and resolve(hoverColor) or Current.Text
 	end, function() return hovering and Current.Inline or Current.Tab end, { Position = Offset(2, 2) })
 	hoverable(button, function()
 		hovering = true
@@ -5608,7 +5661,7 @@ function Window:_reveal()
 	self:_showOverlays()
 end
 
-local BlobMin = { Name = LIBRARY_NAME, Themes = Themes, ThemeOrder = ThemeOrder, Metrics = Metrics, Fonts = Fonts, NotifyTypes = NotifyTypes }
+local BlobMin = { Name = LIBRARY_NAME, DefaultTheme = DEFAULT_THEME, Themes = Themes, ThemeOrder = ThemeOrder, Metrics = Metrics, Fonts = Fonts, NotifyTypes = NotifyTypes }
 
 -- Language is shared by the live window, just like theme and font.
 function Lang.start(win, options)
@@ -5691,8 +5744,7 @@ function BlobMin.new(options)
 	local globalEnv = typeof(getgenv) == "function" and getgenv() or nil
 	local previous = LastWindow or (globalEnv and globalEnv.__BlobMinWindow)
 	if previous then pcall(previous.Destroy, previous) end
-	local themeName = Themes[options.Theme] and options.Theme or "Sakura Drift"
-	for key, value in Themes[themeName] do Current[key] = value end
+	local themeName = Site.use(options.Theme)
 	if options.NoAssets ~= nil then setNoAssets(options.NoAssets) end
 	if options.Font then FontFamily = Fonts[options.Font] or options.Font end
 	if NoAssets and FontFamily == INTER then FontFamily = BUILTIN_FONT end
@@ -5747,7 +5799,9 @@ function BlobMin.new(options)
 		CanvasSize = Offset(0, 0), ClipsDescendants = true, ScrollingEnabled = false,
 	}, sidebar)
 	win:_addScroll(win.SidebarScroll, sidebar, -4)
-	win.Indicator = new("Frame", { Bg = "Inline", Size = Offset(Metrics.TabW - 2, Metrics.TabH - 2), Radius = Metrics.PillRadius, Border = "Outline", Visible = false }, win.SidebarScroll)
+	win.Indicator = new("Frame", { Bg = Site.selection, Size = Offset(Metrics.TabW - 2, Metrics.TabH - 2), Radius = Metrics.PillRadius, Border = "Outline", Visible = false }, win.SidebarScroll)
+	new("Frame", { Name = "ActiveTab", Radius = FULL, Position = Offset(0, 6), Size = Dim2(0, 2, 1, -12),
+		Bg = function() return siteColors and Current.Accent or Current.Inline end }, win.Indicator)
 	win.IndicatorFader = newFader(win.Indicator)
 	local searchButton = new("TextButton", {
 		Position = Dim2(0, Metrics.Pad + 1, 1, -(Metrics.Pad + Metrics.SearchH) + 1), Size = Offset(Metrics.TabW - 2, Metrics.SearchH - 2),
@@ -5778,7 +5832,7 @@ function BlobMin.new(options)
 	}, root)
 	win.Controls = controls
 	headerButton(controls, "minus", 0).MouseButton1Click:Connect(function() win:Minimize() end)
-	headerButton(controls, "close", 22, RGB(235, 95, 95)).MouseButton1Click:Connect(function() win:Minimize() end)
+	headerButton(controls, "close", 22, Site.danger).MouseButton1Click:Connect(function() win:Minimize() end)
 	win.DragLayer = new("Frame", { Name = "Drag", Size = Dim2(1, 0, 1, 0), ZIndex = 30 }, screen)
 	win.Popups = new("Frame", { Name = "Popups", Size = Dim2(1, 0, 1, 0), ZIndex = 40 }, screen)
 	win.Dropdowns = new("Frame", { Name = "Dropdowns", Size = Dim2(1, 0, 1, 0), ZIndex = 45 }, screen)
