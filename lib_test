@@ -4996,7 +4996,7 @@ function Window:BuildSettings(tab)
 	local menu = tab:Section({ Name = "Menu", Icon = "sliders-horizontal", Side = 2 })
 	local menuBind = menu:Keybind({ Name = "Menu Key", Default = self.MenuKey })
 	menuBind.OnKeyChanged = function() self.MenuKey = menuBind.Key end
-	menu:Toggle({ CountOnIsland = false, Name = "Watermark", Default = true, Callback = function(value)
+	menu:Toggle({ CountOnIsland = false, Name = "Watermark", Default = self.ShowWatermark, Callback = function(value)
 		self.ShowWatermark = value
 		if self.Revealed then self.Watermark.Visible = value end
 	end })
@@ -5264,7 +5264,7 @@ end
 
 function Window:_buildWatermark(options)
 	local player = Players.LocalPlayer
-	local frame = new("Frame", { Bg = "Background", Size = Offset(298, 28), Radius = Metrics.FloatRadius, Border = "Outline", Active = true }, self.Screen)
+	local frame = new("Frame", { Bg = "Background", Visible = false, Size = Offset(298, 28), Radius = Metrics.FloatRadius, Border = "Outline", Active = true }, self.Screen)
 	brandMark(frame, 16, 7, 6)
 	local function text(value, size, weight)
 		return label(frame, { Text = value, TextSize = size, Weight = weight, RowH = 28, W = 10 })
@@ -5681,7 +5681,7 @@ end
 
 function Window:_showOverlays()
 	self.Revealed = true
-	if self.ShowWatermark ~= false then newFader(self.Watermark):Show() end
+	if self.ShowWatermark then newFader(self.Watermark):Show() end
 	if self.ShowHotkeys ~= false then newFader(self.Hotkeys):Show() end
 end
 
@@ -5928,7 +5928,7 @@ function BlobMin.new(options)
 		ScriptName = options.Script or options.Title or "BlobMin",
 		ThemeRows = {}, HotkeyEntries = {}, HotkeyOrder = {}, NotifyStack = {}, Connections = {}, Jobs = {}, Moved = {}, PendingThemeKeys = {}, FlagOwners = {},Described = {},
 		ThemeClock = 0, SidebarY = Metrics.FirstCategory, SidebarItems = {}, IndicatorOn = false,
-		Visible = true, ThemeName = themeName, MenuKey = options.MenuKey or Enum.KeyCode.RightShift,
+		Visible = true, ShowWatermark = false, ThemeName = themeName, MenuKey = options.MenuKey or Enum.KeyCode.RightShift,
 		LastPopupTime = 0, DropdownClosedAt = 0,
 	}, Window)
 	Lang.start(win, options)
@@ -6136,7 +6136,7 @@ function BlobMin.new(options)
 	table.insert(win.Jobs, perFrame)
 
 	holder.Visible, win.Visible = false, false
-	win.Watermark.Visible, win.Hotkeys.Visible = false, false
+	win.Hotkeys.Visible = false
 	if options.Loading == false then
 		task.defer(function()
 			if win.Screen.Parent == nil then return end
