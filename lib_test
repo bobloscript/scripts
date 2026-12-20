@@ -442,7 +442,169 @@ local function refresh(inst, preset)
 	end
 end
 
+-- Keep raw strings for callbacks and profile keys. Only translate displayed text.
+local Lang = { code = "en", custom = {}, ru = {
+	["Search..."] = "Поиск…",
+	["No options"] = "Нет вариантов",
+	["No results"] = "Ничего не найдено",
+	["None"] = "Нет",
+	["Settings"] = "Настройки",
+	["Home"] = "Главная",
+	["Main"] = "Основное",
+	["Profiles"] = "Профили",
+	["Configs"] = "Конфигурации",
+	["No configs yet"] = "Нет конфигураций",
+	["Config name"] = "Название профиля",
+	["Create"] = "Создать",
+	["Load"] = "Загрузить",
+	["Delete"] = "Удалить",
+	["Overwrite"] = "Перезаписать",
+	["Export"] = "Экспорт",
+	["Paste config code"] = "Вставьте код профиля",
+	["Autoload"] = "Автозагрузка",
+	["Load on start"] = "Загружать при запуске",
+	["Config"] = "Профиль",
+	["Menu"] = "Меню",
+	["Menu Key"] = "Клавиша меню",
+	["Watermark"] = "Водяной знак",
+	["Hotkey List"] = "Список клавиш",
+	["Hotkeys"] = "Клавиши",
+	["Hotkey"] = "Клавиша",
+	["Key"] = "Клавиша",
+	["Tap"] = "Пуск",
+	["Font"] = "Шрифт",
+	["Text Weight"] = "Толщина шрифта",
+	["Notifications"] = "Уведомления",
+	["Theming"] = "Оформление",
+	["Theme"] = "Тема",
+	["Casing"] = "Регистр",
+	["Background"] = "Фон",
+	["Tab"] = "Вкладка",
+	["Outline"] = "Контур",
+	["Inline"] = "Подложка",
+	["Text"] = "Текст",
+	["Inactive Text"] = "Неактивный текст",
+	["Accent"] = "Акцент",
+	["Element"] = "Элемент",
+	["Gradient"] = "Градиент",
+	["Shadow"] = "Тень",
+	["Hovered Element"] = "При наведении",
+	["Normal"] = "Обычный",
+	["Lower Case"] = "Строчные",
+	["Upper Case"] = "Прописные",
+	["Bold Case"] = "Жирные прописные",
+	["Regular"] = "Обычный",
+	["Medium"] = "Средний",
+	["SemiBold"] = "Полужирный",
+	["Bold"] = "Жирный",
+	["Top Left"] = "Сверху слева",
+	["Top Right"] = "Сверху справа",
+	["Bottom Left"] = "Снизу слева",
+	["Bottom Right"] = "Снизу справа",
+	["Enabled"] = "Включено",
+	["Suffix"] = "Единица",
+	["On Toggle"] = "Нажатие",
+	["On Hold"] = "Удержание",
+	["Reset"] = "Сброс",
+	["Animations"] = "Анимации",
+	["Rainbow"] = "Радуга",
+	["Pulse"] = "Пульс",
+	["Info"] = "Информация",
+	["Warning"] = "Внимание",
+	["Error"] = "Ошибка",
+	["Success"] = "Готово",
+	["Load on Start"] = "Загрузить при запуске",
+	["Enter a config name first."] = "Введите название профиля.",
+	["Could not export that config."] = "Не удалось экспортировать профиль.",
+	["Copied current settings code to clipboard."] = "Код текущих настроек скопирован.",
+	["Clipboard unavailable, code placed in the box below."] = "Буфер недоступен. Код находится в поле ниже.",
+	["Imported config."] = "Профиль импортирован.",
+	["Invalid config code."] = "Некорректный код профиля.",
+	["Clipboard unavailable on this executor."] = "Буфер обмена недоступен.",
+	["Player Info"] = "Игрок",
+	["Game Details"] = "Об игре",
+	["Changelog"] = "История изменений",
+	["Loading..."] = "Загрузка…",
+	["Server Hop"] = "Сменить сервер",
+	["Rejoin"] = "Перезайти",
+	["Copy Job ID"] = "Скопировать Job ID",
+	["Join Job ID"] = "Вход по Job ID",
+	["Paste Job ID"] = "Вставьте Job ID",
+	["Join"] = "Войти",
+	["Job ID copied to clipboard."] = "Job ID скопирован.",
+	["Enter a Job ID first."] = "Введите Job ID.",
+	["You are already in this server."] = "Вы уже на этом сервере.",
+	["Searching for a server..."] = "Поиск сервера…",
+	["Rejoining..."] = "Повторный вход…",
+	["Joining server..."] = "Подключение…",
+	["Could not fetch the server list."] = "Не удалось получить список серверов.",
+	["No open servers found."] = "Нет свободных серверов.",
+	["Teleport failed."] = "Ошибка телепортации.",
+	["A teleport is already in progress."] = "Телепортация уже началась.",
+	["Starting"] = "Запуск",
+	["Ready"] = "Готово",
+	["Downloading icons"] = "Загрузка иконок",
+	["Section"] = "Раздел",
+	["Category"] = "Категория",
+	["Button"] = "Кнопка",
+	["Toggle"] = "Переключатель",
+	["Slider"] = "Ползунок",
+	["Range Slider"] = "Диапазон",
+	["Dropdown"] = "Список",
+	["Textbox"] = "Ввод",
+	["Colorpicker"] = "Цвет",
+	["Keybind"] = "Клавиша",
+	["Label"] = "Подпись",
+	["Paragraph"] = "Текст",
+	["Unload interface"] = "Отключить интерфейс",
+	["Reset island position"] = "Вернуть островок наверх",
+	["Active"] = "Активно",
+	["Open"] = "Открыть",
+	["Tap to open"] = "Нажмите, чтобы открыть",
+	["Creating"] = "Создание",
+	["players"] = "игроков",
+	["BobloScript branding and a separate folder for profiles."] = "Стиль BobloScript и отдельная папка профилей.",
+	["The sidebar and restore button use built-in UI elements."] = "Боковая панель и островок работают без загрузки иконок.",
+	["Created \"%s\"."] = "Профиль «%s» создан.",
+	["Loaded \"%s\"."] = "Профиль «%s» загружен.",
+	["Deleted \"%s\"."] = "Профиль «%s» удалён.",
+	["Overwrote \"%s\"."] = "Профиль «%s» перезаписан.",
+	["Copied \"%s\" code to clipboard."] = "Код профиля «%s» скопирован.",
+	["Autoloaded \"%s\"."] = "Автозагрузка профиля «%s».",
+	["Applied \"%s\" theme."] = "Выбрана тема «%s».",
+	["Set casing to \"%s\"."] = "Регистр изменён на «%s».",
+	["Notifications moved to %s."] = "Положение уведомлений: %s.",
+} }
+
+function Lang.text(raw)
+	if type(raw) ~= "string" then return raw end
+	local dict = Lang.custom[Lang.code]
+	if type(dict) == "table" and type(dict[raw]) == "string" then return dict[raw] end
+	return (Lang.code == "ru" and Lang.ru[raw]) or raw
+end
+
+function Lang.fold(s)
+	-- string.lower only handles ASCII.
+	return (string.lower(s):gsub("[\208\209][\128-\191]", function(ch)
+		local n = utf8.codepoint(ch)
+		if n == 1025 then return "ё" end
+		if n >= 1040 and n <= 1071 then return utf8.char(n + 32) end
+		return ch
+	end))
+end
+
+function Lang.match(raw, needle)
+	return string.find(Lang.fold(raw), needle, 1, true) or string.find(Lang.fold(Lang.text(raw)), needle, 1, true)
+end
+
+function Lang.locale(code)
+	if type(code) ~= "string" then return nil end
+	local short = string.lower(code):match("^%a+")
+	if short == "en" or short == "ru" then return short end
+end
+
 local function applyCase(text)
+	text = Lang.text(text)
 	if Casing == "Lower Case" then return string.lower(text) end
 	if Casing == "Upper Case" or Casing == "Bold Case" then return string.upper(text) end
 	return text
@@ -458,7 +620,7 @@ local function setText(inst, text, prop)
 	local entry = Cased[inst]
 	if not entry then entry = {}; Cased[inst] = entry end
 	entry[prop] = text
-	local shown = applyCase(text)
+	local shown = entry.Literal and text or applyCase(text)
 	if pcall(function() inst[prop] = shown end) then return end
 	elevate()
 	local ok, err = pcall(function() inst[prop] = shown end)
@@ -471,7 +633,10 @@ end
 local function applyTextSettings()
 	for inst, entry in Cased do
 		for prop, raw in entry do
-			if prop == "Text" or prop == "PlaceholderText" then inst[prop] = applyCase(raw) end
+			if prop == "Text" or prop == "PlaceholderText" then
+				local source = entry.Caption and entry.Caption() or raw
+				inst[prop] = entry.Literal and source or applyCase(source)
+			end
 		end
 		inst.FontFace = fontOf(entry.Weight)
 	end
@@ -567,6 +732,25 @@ local function label(parent, o)
 		Position = Offset(x, (o.Y or 0) + capOffset(rowH, size)),
 		Size = o.W and Offset(o.W, rowH) or Dim2(1, -x - (o.Right or 0), 0, rowH),
 	}, parent)
+end
+
+-- Native version of BobloScript's 48-unit terminal mark (public/favicon.svg).
+local function brandMark(parent, size, x, y)
+	local tile = new("Frame", {
+		Name = "BobloScript", Position = Offset(x, y), Size = Offset(size, size),
+		BackgroundTransparency = 0, BackgroundColor3 = RGB(47, 224, 176), Radius = round(size / 4),
+	}, parent)
+	local function stroke(cx, cy, w, h, angle)
+		new("Frame", {
+			AnchorPoint = Vec2(0.5, 0.5), Position = UDim2.fromScale(cx / 48, cy / 48),
+			Size = UDim2.fromScale(w / 48, h / 48), Rotation = angle, Radius = FULL,
+			BackgroundTransparency = 0, BackgroundColor3 = RGB(13, 13, 13),
+		}, tile)
+	end
+	stroke(19.5, 19.5, 21, 7, 39.3)
+	stroke(19.5, 28.5, 21, 7, -39.3)
+	stroke(32.5, 32.5, 11, 5, 0)
+	return tile
 end
 
 local function centeredLabel(parent, width, o)
@@ -1643,6 +1827,7 @@ function Section:Toggle(options)
 	local win, name = self.Window, options.Name
 	local item = self:_item(Metrics.Row, "Toggle", name)
 	local toggle = { Value = options.Default == true, Item = item, Callback = options.Callback }
+	if options.CountOnIsland ~= false then table.insert(win.Toggles, toggle) end
 	local hit = new("TextButton", { Position = Offset(0, -3), Size = Dim2(1, 0, 1, 6) }, item.Frame)
 	local hovering = false
 	local text = label(item.Frame, {
@@ -1678,6 +1863,7 @@ function Section:Toggle(options)
 		value = value == true
 		if value == toggle.Value then return end
 		toggle.Value = value
+		if win.Minimized then win:_refreshIsland() end
 		render(true)
 		syncHotkey()
 		if not silent then fire(toggle.Callback, value) end
@@ -2252,6 +2438,7 @@ local function buildDropdown(win, parent, options)
 	local stroke = new("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1 }, input)
 	bind(stroke, "Color", function() return dropdown.Open and Current.Accent or Current.Outline end)
 	local value = label(input, { Fg = "InactiveText", TextSize = 13, X = 7, RowH = Metrics.InputH - 2, Right = 28, Truncate = Enum.TextTruncate.AtEnd })
+	if options.LiteralOptions then Cased[value].Literal = true end
 	local chevron = makeIcon(input, "chevron", 14, function()
 		return dropdown.Open and Current.Text or Current.InactiveText
 	end, "Element", { AnchorPoint = Vec2(0.5, 0.5), Position = Dim2(1, -15, 0.5, 0) })
@@ -2290,7 +2477,7 @@ local function buildDropdown(win, parent, options)
 		if not dropdown.Multi then return dropdown.Value and tostring(dropdown.Value) or "None" end
 		local names = {}
 		for _, option in dropdown.Options do
-			if dropdown.Value[option] then table.insert(names, tostring(option)) end
+			if dropdown.Value[option] then table.insert(names, Lang.text(tostring(option))) end
 		end
 		return #names > 0 and table.concat(names, ", ") or "None"
 	end
@@ -2329,12 +2516,13 @@ local function buildDropdown(win, parent, options)
 		end
 		setText(value, caption())
 	end
+	if dropdown.Multi then Cased[value].Caption = caption end
 
 	local function applyFilter()
-		local needle = string.lower(query)
+		local needle = Lang.fold(query)
 		local shown = 0
 		for _, row in rows do
-			local match = needle == "" or string.find(string.lower(tostring(row.Option)), needle, 1, true) ~= nil
+			local match = needle == "" or Lang.match(tostring(row.Option), needle) ~= nil
 			row.Button.Visible = match
 			if match then
 				row.Y = shown * Metrics.ListRowH
@@ -2363,6 +2551,10 @@ local function buildDropdown(win, parent, options)
 				Text = tostring(option), X = 8, TextSize = 13, RowH = Metrics.ListRowH, Right = 18, Truncate = Enum.TextTruncate.AtEnd, TextTransparency = 1,
 				Fg = function() return isSelected(option) and Current.Text or Current.InactiveText end,
 			})
+			if options.LiteralOptions then
+				Cased[row.Text].Literal = true
+				setText(row.Text, tostring(option))
+			end
 			row.TextY = row.Text.Position.Y.Offset
 			local function step() applyRow(row) end
 			hoverable(row.Button, function()
@@ -2853,6 +3045,10 @@ function Section:Listbox(options)
 				Text = option, X = 8, TextSize = 13, RowH = Metrics.ListRowH, Right = 18, Truncate = Enum.TextTruncate.AtEnd,
 				Fg = function() return listbox.Value == option and Current.Text or Current.InactiveText end,
 			})
+			if options.LiteralOptions then
+				Cased[row.Text].Literal = true
+				setText(row.Text, option)
+			end
 			row.TextY = row.Text.Position.Y.Offset
 			hoverable(row.Button, function() animate(row.Button, "BackgroundTransparency", 0, "Fast") end, function() animate(row.Button, "BackgroundTransparency", 1, "Fast") end)
 			Scrolling.Tap(row.Button, function() listbox:Set(option) end)
@@ -3280,12 +3476,13 @@ function Window:SetHotkeyActive(object, active)
 	local extra = TouchOnly and (object.Tappable and 54 or 28) or 0
 	local function caption()
 		if TouchOnly then return object.Name or "Key" end
-		return (object.Name or "Key") .. " - " .. keyName(object.Key)
+		return Lang.text(object.Name or "Key") .. " - " .. keyName(object.Key)
 	end
 	if shouldShow and not entry then
 		local frame = new("Frame", { Bg = "Background", Size = Offset(40, 24), Radius = Metrics.FloatRadius, Border = "Outline", Visible = false }, self.Hotkeys)
 		new("Frame", { Bg = "Accent", Position = Offset(1, 5), Size = Offset(2, 14), Radius = Metrics.SmallRadius }, frame)
 		local text = label(frame, { TextSize = 12, X = Metrics.Pad, RowH = 24, Weight = Enum.FontWeight.SemiBold })
+		Cased[text].Caption = caption
 		entry = { Frame = frame, Label = text, Fader = newFader(frame) }
 		self.HotkeyEntries[object] = entry
 		table.insert(self.HotkeyOrder, object)
@@ -3389,7 +3586,7 @@ function Window:SetNotifyPlacement(name, silent)
 	self.NotifyRight = string.find(name, "Right", 1, true) ~= nil
 	self.NotifyBottom = string.find(name, "Bottom", 1, true) ~= nil
 	self:_notifyRestack(true)
-	if not silent then self:Notify(('Notifications moved to %s.'):format(string.lower(name))) end
+	if not silent then self:Notify(Lang.text('Notifications moved to %s.'):format(Lang.text(name))) end
 end
 
 function Window:ClearNotifications()
@@ -3546,7 +3743,7 @@ function Window:ApplyTheme(name, silent)
 	end
 	for inst in Bound do refresh(inst, not hidden[inst] and "Soft" or false) end
 	for _, row in self.ThemeRows do row.Color:Set(Current[row.Key], nil, true) end
-	if not silent then self:Notify(('Applied "%s" theme.'):format(name)) end
+	if not silent then self:Notify(Lang.text('Applied "%s" theme.'):format(name)) end
 end
 
 function Window:SetThemeColor(key, color)
@@ -3571,7 +3768,7 @@ end
 function Window:SetCasing(name, silent)
 	Casing = name
 	applyTextSettings()
-	if not silent then self:Notify(('Set casing to "%s".'):format(name)) end
+	if not silent then self:Notify(Lang.text('Set casing to "%s".'):format(Lang.text(name))) end
 end
 
 function Window:SetFont(name)
@@ -3755,6 +3952,7 @@ function Window:_overControl(point)
 	if self.OpenDropdown and inside(self.OpenDropdown.Panel, point) then return true end
 	if self.ActivePopup and inside(self.ActivePopup.Frame, point) then return true end
 	if inside(self.SearchButton, point) then return true end
+	if self.LanguageButton and inside(self.LanguageButton, point) then return true end
 	for _, handle in self.ResizeHandles do
 		if inside(handle, point) then return true end
 	end
@@ -4058,18 +4256,18 @@ function Window:_buildSearch()
 		setText(self.SearchLabel, text ~= "" and text or "Search...")
 		local wanted, order = {}, {}
 		if text ~= "" then
-			local needle = string.lower(text)
+			local needle = Lang.fold(text)
 			local function add(entry, name, sub)
-				if #order < 30 and name and string.find(string.lower(name), needle, 1, true) then
+				if #order < 30 and name and Lang.match(name, needle) then
 					wanted[entry] = true
 					table.insert(order, { entry, name, sub })
 				end
 			end
 			for _, section in self.Sections do
-				add(section, section.Name, section.Tab.Name .. " / " .. section.Name .. "  \u{00B7}  Section")
+				add(section, section.Name, Lang.text(section.Tab.Name) .. " / " .. Lang.text(section.Name) .. "  \u{00B7}  " .. Lang.text("Section"))
 			end
 			for _, item in self.Index do
-				add(item, item.Name, item.Section.Tab.Name .. " / " .. item.Section.Name .. "  \u{00B7}  " .. item.Kind)
+				add(item, item.Name, Lang.text(item.Section.Tab.Name) .. " / " .. Lang.text(item.Section.Name) .. "  \u{00B7}  " .. Lang.text(item.Kind))
 			end
 		end
 		for entry, row in search.Rows do
@@ -4083,6 +4281,7 @@ function Window:_buildSearch()
 			local entry, y = data[1], (index - 1) * 48
 			local row = search.Rows[entry]
 			if row then
+				setText(row.Sub, data[3])
 				row.Y = y
 				animate(row.Frame, "Position", Offset(0, y), "Smooth")
 			else
@@ -4142,23 +4341,18 @@ end
 
 function Window:_layoutHeader()
 	local width, title = self.SidebarW, self.SidebarTitle
-	local expanded = width >= Metrics.SidebarMin
-	self.CompactIcon.Root.Visible = not expanded
-	title.Visible = expanded
-	if not expanded then return end
-	local room = width - Metrics.Pad * 2
-	local key = width .. "|" .. title.Text .. "|" .. FontFamily
-	if key ~= self.HeaderKey then
-		local fontSize = 16
-		title.TextSize = fontSize
-		while title.TextBounds.X > room and fontSize > 10 do
-			fontSize -= 1
-			title.TextSize = fontSize
-		end
-		if title.TextBounds.X > 0 then self.HeaderKey = key end
+	if self.LanguageButton then
+		local compact = width < Metrics.SidebarMin
+		local w = width - 2 * Metrics.Pad
+		self.LanguageButton.Size = Offset(w, Metrics.SearchH)
+		self.LanguageName.Visible = not compact
+		self.LanguageIcon.Root.Visible = not compact
+		self.LanguageCode.Position = Offset(compact and floor((w - 28) / 2) or w - 28, self.LanguageCode.Position.Y.Offset)
 	end
-	title.Position = Offset(Metrics.Pad, floor((Metrics.SidebarTop - 28) / 2) + capOffset(28, title.TextSize))
-	title.Size = Offset(room, 28)
+	local expanded = width >= Metrics.SidebarMin
+	self.BrandMark.Position = Offset(expanded and 10 or floor((width - 26) / 2), 11)
+	title.Visible = expanded
+	self.LibraryLabel.Visible = expanded
 end
 
 function Window:_applySidebar(width)
@@ -4229,12 +4423,14 @@ function Window:_buildSidebarControls()
 end
 
 function Window:SetVisible(visible)
-	if self.Visible == visible then return end
+	if self.Closing or self.Destroyed or self.Visible == visible then return end
 	self.Visible = visible
 	self:CloseFloating()
 	self.ModalButton.Visible = visible
+	if not visible and self.Search.Open then self:CloseSearch() end
 	if visible and self.Minimized then
 		self.Minimized = false
+		self.IslandExpanded = false
 		self.FloatFader:Hide()
 	end
 	local fit = self.Fit
@@ -4252,6 +4448,10 @@ function Window:SetVisible(visible)
 	else
 		animate(self.Scale, "Scale", fit * 0.97, "Fast")
 		self.Fader:Hide()
+		self.Minimized = true
+		self:_refreshIsland()
+		self:_placeIsland(false)
+		self.FloatFader:Show()
 	end
 end
 
@@ -4260,36 +4460,128 @@ function Window:Toggle()
 	self:SetVisible(not self.Visible)
 end
 
+-- Normalized position keeps the island reachable after a change of orientation.
+function Window:_placeIsland(animated)
+	local screen = self.Screen.AbsoluteSize
+	if screen.X <= 0 or screen.Y <= 0 then return end
+	local wide = self.IslandExpanded and not self.IslandDragging
+	local width = math.min(wide and 246 or 194, math.max(1, screen.X - 12))
+	local height = wide and 94 or 42
+	local pos = self.IslandPosition
+	local cx = pos and pos.X * screen.X or screen.X / 2
+	local y = pos and pos.Y * screen.Y or 12
+	local x = math.clamp(cx - width / 2, 6, math.max(6, screen.X - 6 - width))
+	y = math.clamp(y, 6, math.max(6, screen.Y - height - 6))
+	place(self.Island, "Position", Offset(round(x), round(y)), animated, "Smooth")
+	place(self.Island, "Size", Offset(width, height), animated, "Smooth")
+end
+
+function Window:ResetIslandPosition()
+	self.IslandPosition = nil
+	self:_placeIsland(true)
+	self:_saveIsland()
+end
+
+function Window:_refreshIsland()
+	local count = 0
+	for _, toggle in self.Toggles do
+		if toggle.Value then count += 1 end
+	end
+	self.IslandCount = count
+	local ui = self.IslandUI
+	setText(ui.Count, tostring(count))
+	setText(ui.Tab, Lang.text("Tab") .. " · " .. Lang.text(self.CurrentTab and self.CurrentTab.Name or self.ScriptName))
+	local key = self.MenuKey and self.MenuKey.Name
+	local hint = (TouchOnly or not key) and Lang.text("Tap to open") or (Lang.text("Open") .. " · " .. key)
+	setText(ui.Detail, Lang.text("Active") .. " · " .. count .. "     " .. hint)
+end
+
+function Window:_pulseIsland(clock)
+	if self.IslandNext and clock < self.IslandNext then return end
+	self.IslandNext = clock + 1 / 24
+	for i, bar in self.IslandUI.Bars do
+		local height = self.IslandCount > 0 and round(10 + 6 * math.sin(clock * (7 + i) + i * 2)) or 4
+		if height ~= bar.Size.Y.Offset then bar.Size = Offset(3, height) end
+	end
+end
+
 function Window:_buildFloatButton()
 	local button = new("TextButton", {
-		Name = "Restore", Size = Offset(40, 40), Radius = FULL, Border = "Outline", BackgroundTransparency = 0,
-		Visible = false, Active = true,
+		Name = "Island", Size = Offset(194, 42), Radius = 21, Border = "Outline", BackgroundTransparency = 0,
+		Visible = false, Active = true, ClipsDescendants = true, ZIndex = 25,
 	}, self.Screen)
+	self.Island, self.FloatButton = button, button
+	self.FloatFader = newFader(button)
 	interactive(button, "Background", "Inline", "Element")
 	addShadow(button, "Large")
-	makeIcon(button, "layout", 20, "Accent", "Background", { Position = Offset(10, 10) })
-	button.InputBegan:Connect(function(input)
-		if not isClick(input) then return end
-		local start, origin, moved = mousePos(), button.Position, false
-		beginDrag(function(point)
-			local delta = point - start
-			if not moved and delta.Magnitude < 5 then return end
-			moved = true
-			self.Moved[button] = true
-			animate(button, "Position", self:_clamped(button, origin.X.Offset + delta.X, origin.Y.Offset + delta.Y), "Follow")
-		end, function()
-			if not moved then self:Restore() end
-		end)
+	brandMark(button, 24, 10, 9)
+	label(button, { Text = self.ScriptName, TextSize = 13, Weight = Enum.FontWeight.Bold, X = 42, Y = 4,
+		RowH = 18, Right = 54, Truncate = Enum.TextTruncate.AtEnd })
+	label(button, { Text = "BobloScript", Fg = "InactiveText", TextSize = 11, X = 42, Y = 21, RowH = 14, Right = 45 })
+	local ui = { Bars = {} }
+	self.IslandUI = ui
+	local meter = new("Frame", { Position = Dim2(1, -49, 0, 0), Size = Offset(42, 42) }, button)
+	for i = 1, 3 do
+		ui.Bars[i] = new("Frame", { Bg = "Accent", AnchorPoint = Vec2(0, 0.5),
+			Position = Offset(3 + (i - 1) * 5, 21), Size = Offset(3, 4), Radius = FULL }, meter)
+	end
+	ui.Count = label(meter, { Text = "0", X = 20, RowH = 42, TextSize = 12, Weight = Enum.FontWeight.Bold })
+	local details = new("Frame", { Position = Offset(14, 43), Size = Dim2(1, -28, 0, 48) }, button)
+	new("Frame", { Bg = "Outline", Size = Dim2(1, 0, 0, 1) }, details)
+	ui.Tab = label(details, { Y = 5, RowH = 18, Truncate = Enum.TextTruncate.AtEnd })
+	ui.Detail = label(details, { Y = 24, RowH = 16, Fg = "InactiveText", TextSize = 11, Truncate = Enum.TextTruncate.AtEnd })
+	pcall(function()
+		if typeof(readfile) ~= "function" then return end
+		local x, y = readfile(self.ConfigFolder .. "/island.txt"):match("^(%d+),(%d+)$")
+		if x and y then self.IslandPosition = Vec2(tonumber(x) / 10000, tonumber(y) / 10000) end
 	end)
-	self.FloatButton = button
-	self.FloatFader = newFader(button)
+	hoverable(button, function()
+		if TouchOnly or not self.Minimized or self.IslandDragging then return end
+		self.IslandExpanded = true
+		self:_refreshIsland()
+		self:_placeIsland(true)
+	end, function()
+		self.IslandExpanded = false
+		if not self.IslandDragging then self:_placeIsland(true) end
+	end)
+	button.InputBegan:Connect(function(input)
+		if not self.Minimized or self.IslandPressed or not isClick(input) then return end
+		self.IslandPressed = true
+		local touch = input.UserInputType == Enum.UserInputType.Touch
+		local start = touch and Scrolling.PointOf(input) or mousePos()
+		local origin = button.Position
+		local center = origin.X.Offset + button.Size.X.Offset / 2
+		local moved = false
+		beginDrag(function(point)
+			if not self.Minimized or self.Destroyed then return end
+			local delta = point - start
+			if not moved and delta.Magnitude < (touch and 9 or 5) then return end
+			moved = true
+			if not self.IslandDraggable then return end
+			self.IslandDragging, self.IslandExpanded = true, false
+			local size = self.Screen.AbsoluteSize
+			if size.X < 1 or size.Y < 1 then return end
+			self.IslandPosition = Vec2(math.clamp((center + delta.X) / size.X, 0, 1),
+				math.clamp((origin.Y.Offset + delta.Y) / size.Y, 0, 1))
+			self:_placeIsland(false)
+		end, function()
+			self.IslandPressed, self.IslandDragging = false, false
+			if not self.Minimized or self.Destroyed then return end
+			if not moved then
+				self:Restore()
+			elseif self.IslandDraggable and self.IslandPosition then
+				local p, size = self.IslandPosition, self.Screen.AbsoluteSize
+				if math.abs(p.X - 0.5) * size.X < 44 and p.Y * size.Y < 60 then self.IslandPosition = nil end
+				self:_placeIsland(true)
+				self:_saveIsland()
+			end
+		end, nil, input)
+	end)
 end
 
 function Window:Minimize()
 	if not self.Visible then return end
 	self:SetVisible(false)
-	self.Minimized = true
-	self.FloatFader:Show()
 end
 
 function Window:Restore()
@@ -4326,6 +4618,15 @@ local function ensureFolder(path)
 		built = built and (built .. "/" .. part) or part
 		if not isfolder(built) then makefolder(built) end
 	end
+end
+
+function Window:_saveIsland()
+	if typeof(writefile) ~= "function" then return end
+	pcall(function()
+		ensureFolder(self.ConfigFolder)
+		local p = self.IslandPosition
+		writefile(self.ConfigFolder .. "/island.txt", p and ("%d,%d"):format(round(p.X * 10000), round(p.Y * 10000)) or "home")
+	end)
 end
 
 local function configPath(folder, name) return folder .. "/" .. name .. ".json" end
@@ -4538,7 +4839,7 @@ function Window:BuildSettings(tab)
 	local autoloadList
     local profiles = tab:Section({ Name = "Profiles", Icon = "folder", Side = 1 })
 	profiles:Label({ Name = "Configs" })
-	local listbox = profiles:Listbox({ Height = 177, Empty = "No configs yet", Options = self:ListConfigs(), Callback = function(value) selected = value end })
+	local listbox = profiles:Listbox({ Height = 177, Empty = "No configs yet", LiteralOptions = true, Options = self:ListConfigs(), Callback = function(value) selected = value end })
 	local nameBox = profiles:Textbox({ Placeholder = "Config name", NoSave = true })
 	local function refreshList()
 		local names = self:ListConfigs()
@@ -4550,15 +4851,15 @@ function Window:BuildSettings(tab)
 		if name == "" then self:Notify("Enter a config name first.", "Warning"); return end
 		self:SaveConfig(name)
 		refreshList()
-		self:Notify(('Created "%s".'):format(name))
+		self:Notify(Lang.text('Created "%s".'):format(name))
 	end })
 	profiles:Button({ Name = "Load", Callback = function()
-		if selected and self:LoadConfig(selected) then self:Notify(('Loaded "%s".'):format(selected)) end
+		if selected and self:LoadConfig(selected) then self:Notify(Lang.text('Loaded "%s".'):format(selected)) end
 	end })
 	profiles:Button({ Name = "Delete", Callback = function()
 		if selected then
 			self:DeleteConfig(selected)
-			self:Notify(('Deleted "%s".'):format(selected))
+			self:Notify(Lang.text('Deleted "%s".'):format(selected))
 			selected = nil
 			refreshList()
 		end
@@ -4566,7 +4867,7 @@ function Window:BuildSettings(tab)
 	profiles:Button({ Name = "Overwrite", Callback = function()
 		if selected then
 			self:SaveConfig(selected)
-			self:Notify(('Overwrote "%s".'):format(selected))
+			self:Notify(Lang.text('Overwrote "%s".'):format(selected))
 		end
 	end })
 	local importBox
@@ -4577,7 +4878,7 @@ function Window:BuildSettings(tab)
 			return
 		end
 		if copyToClipboard(code) then
-			self:Notify(selected and ('Copied "%s" code to clipboard.'):format(selected) or "Copied current settings code to clipboard.")
+			self:Notify(selected and Lang.text('Copied "%s" code to clipboard.'):format(selected) or "Copied current settings code to clipboard.")
 		else
 			importBox:Set(code, true)
 			self:Notify("Clipboard unavailable, code placed in the box below.", "Warning")
@@ -4595,11 +4896,11 @@ function Window:BuildSettings(tab)
 
 	local function storeAutoload() writeAutoload(self.ConfigFolder, autoloadOn and autoloadName or nil) end
     local autoload = tab:Section({ Name = "Autoload", Icon = "zap", Side = 1 })
-	autoload:Toggle({ Name = "Load on start", Default = autoloadOn, NoSave = true, Callback = function(value)
+	autoload:Toggle({ CountOnIsland = false, Name = "Load on start", Default = autoloadOn, NoSave = true, Callback = function(value)
 		autoloadOn = value
 		storeAutoload()
 	end })
-	autoloadList = autoload:Dropdown({ Name = "Config", Options = self:ListConfigs(), Default = saved, Empty = "No configs yet", NoSave = true, Callback = function(value)
+	autoloadList = autoload:Dropdown({ Name = "Config", LiteralOptions = true, Options = self:ListConfigs(), Default = saved, Empty = "No configs yet", NoSave = true, Callback = function(value)
 		autoloadName = value
 		storeAutoload()
 	end })
@@ -4607,11 +4908,11 @@ function Window:BuildSettings(tab)
 	local menu = tab:Section({ Name = "Menu", Icon = "sliders-horizontal", Side = 2 })
 	local menuBind = menu:Keybind({ Name = "Menu Key", Default = self.MenuKey })
 	menuBind.OnKeyChanged = function() self.MenuKey = menuBind.Key end
-	menu:Toggle({ Name = "Watermark", Default = true, Callback = function(value)
+	menu:Toggle({ CountOnIsland = false, Name = "Watermark", Default = true, Callback = function(value)
 		self.ShowWatermark = value
 		if self.Revealed then self.Watermark.Visible = value end
 	end })
-	menu:Toggle({ Name = "Hotkey List", Default = true, Callback = function(value)
+	menu:Toggle({ CountOnIsland = false, Name = "Hotkey List", Default = true, Callback = function(value)
 		self.ShowHotkeys = value
 		if self.Revealed then self.Hotkeys.Visible = value end
 	end })
@@ -4622,6 +4923,8 @@ function Window:BuildSettings(tab)
 	menu:Dropdown({ Name = "Font", Options = fontOptions, Default = NoAssets and "Builder Sans" or "Inter", Callback = function(value) self:SetFont(value) end })
 	menu:Dropdown({ Name = "Text Weight", Options = WeightOrder, Default = BodyWeight.Name, Callback = function(value) self:SetTextWeight(value) end })
 	menu:Dropdown({ Name = "Notifications", Options = NotifyPlacements, Default = self.NotifyPlacement, Callback = function(value) self:SetNotifyPlacement(value, self.Restoring) end })
+	menu:Button({ Name = "Reset island position", NoSave = true, Callback = function() self:ResetIslandPosition() end })
+	menu:Button({ Name = "Unload interface", NoSave = true, Callback = function() self:Close() end })
 
 	local theming = tab:Section({ Name = "Theming", Icon = "palette", Side = 2 })
 	theming:Dropdown({ Name = "Theme", Options = ThemeOrder, Default = self.ThemeName, MaxRows = 11, Early = true, Callback = function(value) self:ApplyTheme(value, self.Restoring) end })
@@ -4635,7 +4938,7 @@ function Window:BuildSettings(tab)
 
 	if saved then
 		task.defer(function()
-			if self:LoadConfig(saved) then self:Notify(('Autoloaded "%s".'):format(saved)) end
+			if self:LoadConfig(saved) then self:Notify(Lang.text('Autoloaded "%s".'):format(saved)) end
 		end)
 	end
 end
@@ -4686,7 +4989,7 @@ function Section:GameCard(options)
 		X = 62, Y = 30, RowH = 16, Right = 8, Truncate = Enum.TextTruncate.AtEnd,
 	})
 	local function count()
-		setText(players, ("%d / %d players"):format(#Players:GetPlayers(), Players.MaxPlayers))
+		setText(players, ("%d / %d %s"):format(#Players:GetPlayers(), Players.MaxPlayers, Lang.text('players')))
 	end
 	count()
 	table.insert(win.Connections, Players.PlayerAdded:Connect(count))
@@ -4874,18 +5177,21 @@ end
 function Window:_buildWatermark(options)
 	local player = Players.LocalPlayer
 	local frame = new("Frame", { Bg = "Background", Size = Offset(298, 28), Radius = Metrics.FloatRadius, Border = "Outline", Active = true }, self.Screen)
+	brandMark(frame, 16, 7, 6)
 	local function text(value, size, weight)
 		return label(frame, { Text = value, TextSize = size, Weight = weight, RowH = 28, W = 10 })
 	end
 	local function sep()
 		return new("Frame", { Bg = "Outline", Position = Offset(0, 7), Size = Offset(1, 14) }, frame)
 	end
-	local first, firstSep = text(options.Script or "BlobMin", 12, Enum.FontWeight.Medium), sep()
-	local second, secondSep = text(options.Build or "BobloScript", 12, Enum.FontWeight.SemiBold), sep()
+	local first, firstSep = text(self.ScriptName, 12, Enum.FontWeight.Medium), sep()
+	local second, secondSep = text(options.Build and ("BobloScript · " .. options.Build) or "BobloScript", 12, Enum.FontWeight.SemiBold), sep()
 	local userIcon = makeIcon(frame, "user", 13, "Text", "Background")
 	local third = text(("%s (@%s)"):format(player.DisplayName, player.Name), 11, Enum.FontWeight.SemiBold)
+	local scale = new("UIScale", { Scale = 1 }, frame)
+	self.WatermarkScale = scale
 	local function layout()
-		local x = Metrics.Pad
+		local x = 30
 		for _, entry in { { first, firstSep }, { second, secondSep } } do
 			local width = math.ceil(entry[1].TextBounds.X)
 			entry[1].Size = Offset(width + 1, 28)
@@ -4899,7 +5205,8 @@ function Window:_buildWatermark(options)
 		local width = math.ceil(third.TextBounds.X)
 		third.Size = Offset(width + 1, 28)
 		third.Position = Offset(x, third.Position.Y.Offset)
-		frame.Size = Offset(x + width + Metrics.Pad, 28)
+		local total = x + width + Metrics.Pad
+		if frame.Size.X.Offset ~= total then frame.Size = Offset(total, 28) end
 		self:_placeOverlays()
 	end
 	for _, entry in { first, second, third } do
@@ -5099,11 +5406,12 @@ function Window:_placeOverlays()
 	if size.X <= 0 then return end
 	if not self.Moved[self.Holder] then self.Holder.Position = Offset(floor(size.X / 2), floor(size.Y / 2)) end
 	if self.Watermark and not self.Moved[self.Watermark] then
-		self.Watermark.Position = Offset(floor((size.X - self.Watermark.Size.X.Offset) / 2), size.Y - 44)
+		local width = self.Watermark.Size.X.Offset
+		local scale = math.min(1, math.max(1, size.X - 16) / math.max(width, 1))
+		self.WatermarkScale.Scale = scale
+		self.Watermark.Position = Offset(floor((size.X - width * scale) / 2), size.Y - 44)
 	end
-    if self.FloatButton and not self.Moved[self.FloatButton] then
-		self.FloatButton.Position = Offset(floor(size.X / 2) - 20, 16)
-	end
+	if self.FloatButton then self:_placeIsland(false) end
     if self.Loader then self.Loader.Position = Offset(floor(size.X / 2), floor(size.Y / 2)) end
 	if self.Hotkeys and not self.Moved[self.Hotkeys] then self.Hotkeys.Position = Offset(14, floor((size.Y - 300) / 2)) end
 end
@@ -5186,8 +5494,9 @@ function Window:_buildLoader(options)
 		Radius = Metrics.WindowRadius, Border = "Outline", ZIndex = 60, Visible = false, Active = true,
 	}, self.Screen)
 	addShadow(frame, "Large")
-	label(frame, { Text = options.Title or LIBRARY_NAME, TextSize = 14, Weight = Enum.FontWeight.Bold,
-		X = pad, Y = 10, RowH = 24, Right = pad + 42, Truncate = Enum.TextTruncate.AtEnd })
+	brandMark(frame, 20, pad, 12)
+	label(frame, { Text = self.ScriptName .. "  ·  BobloScript", TextSize = 14, Weight = Enum.FontWeight.Bold,
+		X = pad + 27, Y = 10, RowH = 24, Right = pad + 42, Truncate = Enum.TextTruncate.AtEnd })
 	local percent = label(frame, { Text = "0%", TextSize = 12, Fg = "InactiveText", X = width - pad - 40, Y = 10, RowH = 24, W = 40 })
 	percent.TextXAlignment = Enum.TextXAlignment.Right
 	local counter = label(frame, { Text = "", TextSize = 11, Fg = "InactiveText", X = width - pad - 60, Y = 36, RowH = 16, W = 60 })
@@ -5237,7 +5546,7 @@ function Window:_tick(kind, name)
 	elevate()
 	load.Count += 1
 	load.Last = os.clock()
-	load.SetStatus(name and ("Creating %s: %s"):format(kind, tostring(name)) or ("Creating " .. kind), load.Count)
+	load.SetStatus(Lang.text("Creating") .. " " .. Lang.text(kind) .. (name and (": " .. Lang.text(name)) or ""), load.Count)
 	local goal
 	if load.Total and load.Total > 0 then
 		goal = math.min(load.Count / load.Total, 0.98)
@@ -5301,6 +5610,78 @@ end
 
 local BlobMin = { Name = LIBRARY_NAME, Themes = Themes, ThemeOrder = ThemeOrder, Metrics = Metrics, Fonts = Fonts, NotifyTypes = NotifyTypes }
 
+-- Language is shared by the live window, just like theme and font.
+function Lang.start(win, options)
+	Lang.custom = type(options.Translations) == "table" and options.Translations or {}
+	win.OnLanguageChanged = options.OnLanguageChanged
+	local ok, saved = pcall(function()
+		if typeof(readfile) == "function" then return readfile(win.ConfigFolder .. "/language.txt") end
+	end)
+	local code = (ok and Lang.locale(saved)) or Lang.locale(options.Language)
+	if not code and options.AutoLanguage ~= false then
+		pcall(function()
+			local service = game:GetService("LocalizationService")
+			code = Lang.locale(service.RobloxLocaleId) or Lang.locale(service.SystemLocaleId)
+		end)
+	end
+	Lang.code = code or "en"
+end
+
+function Window:GetLanguage()
+	return Lang.code
+end
+
+function Window:T(text, ...)
+	local result = Lang.text(text)
+	if select("#", ...) > 0 then return string.format(result, ...) end
+	return result
+end
+
+function Window:SetLanguage(code)
+	code = Lang.locale(code)
+	if not code or self.Destroyed or self.Closing then return false end
+	if Lang.code == code then return true end
+	self:CloseFloating()
+	Lang.code = code
+	applyTextSettings()
+	self:_languageCaption()
+	self.Search.Dirty = true
+	if self.Minimized then self:_refreshIsland() end
+	if typeof(writefile) == "function" then
+		pcall(function()
+			ensureFolder(self.ConfigFolder)
+			writefile(self.ConfigFolder .. "/language.txt", code)
+		end)
+	end
+	fire(self.OnLanguageChanged, code)
+	return true
+end
+
+function Window:_languageCaption()
+	if not self.LanguageButton then return end
+	setText(self.LanguageName, Lang.code == "ru" and "Русский" or "English")
+	setText(self.LanguageCode, string.upper(Lang.code))
+end
+
+function Window:_buildLanguageButton()
+	local button = new("TextButton", {
+		Name = "Language", Size = Offset(self.SidebarW - 2 * Metrics.Pad, Metrics.SearchH),
+		Position = Dim2(0, Metrics.Pad, 1, -Metrics.Pad - 2 * Metrics.SearchH - Metrics.Gap),
+		Radius = Metrics.PillRadius, BackgroundTransparency = 0, ClipsDescendants = true,
+	}, self.Sidebar)
+	interactive(button, "Inline", "HoveredElement", "Element")
+	self.LanguageButton = button
+	self.LanguageIcon = makeIcon(button, "globe", 14, "Accent", "Inline", { Position = Offset(6, 7) })
+	self.LanguageName = label(button, { TextSize = 12, X = 26, Right = 30, RowH = Metrics.SearchH, Truncate = Enum.TextTruncate.AtEnd })
+	self.LanguageCode = label(button, { Fg = "Accent", TextSize = 11, Weight = Enum.FontWeight.Bold, W = 28, RowH = Metrics.SearchH })
+	self.LanguageCode.TextXAlignment = Enum.TextXAlignment.Center
+	self:_languageCaption()
+	button.Activated:Connect(function()
+		self:SetLanguage(Lang.code == "ru" and "en" or "ru")
+	end)
+end
+
+
 local LastWindow
 BlobMin.SetLucide = setLucide
 BlobMin.SetLucideOffline = setLucideOffline
@@ -5325,17 +5706,20 @@ function BlobMin.new(options)
 		Width = startW, Height = startH, MinSize = minSize, ColumnW = floor((startW - Metrics.SidebarW - 1 - Metrics.Pad * 3) / 2),
 		SidebarW = Metrics.SidebarW, SidebarOpenW = Metrics.SidebarW, SidebarAnim = Metrics.SidebarW, SidebarCollapsed = false,
 		ResizeJobs = {}, ResizeHandles = {},
-		Title = options.Title or "BlobMin",	ConfigFolder = cleanFolder(options.ConfigFolder), Tabs = {}, Sections = {}, Columns = {}, Index = {}, Binds = {}, Colors = {}, Flags = {},
+		Toggles = {}, IslandDraggable = options.IslandDraggable ~= false,
+		Title = options.Title or options.Script or "BlobMin",	ConfigFolder = cleanFolder(options.ConfigFolder), Tabs = {}, Sections = {}, Columns = {}, Index = {}, Binds = {}, Colors = {}, Flags = {},
+		ScriptName = options.Script or options.Title or "BlobMin",
 		ThemeRows = {}, HotkeyEntries = {}, HotkeyOrder = {}, NotifyStack = {}, Connections = {}, Jobs = {}, Moved = {}, PendingThemeKeys = {}, FlagOwners = {},Described = {},
 		ThemeClock = 0, SidebarY = Metrics.FirstCategory, SidebarItems = {}, IndicatorOn = false,
 		Visible = true, ThemeName = themeName, MenuKey = options.MenuKey or Enum.KeyCode.RightShift,
 		LastPopupTime = 0, DropdownClosedAt = 0,
 	}, Window)
+	Lang.start(win, options)
 	ensureLoop()
 	LastWindow, Focus = win, win
 	if globalEnv then globalEnv.__BlobMinWindow = win end
 
-	local screen = new("ScreenGui", { Name = "BlobMin", ResetOnSpawn = false, IgnoreGuiInset = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 100 })
+	local screen = new("ScreenGui", { Name = "BlobMin", AutoLocalize = false, ResetOnSpawn = false, IgnoreGuiInset = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 100 })
 	guiParent(screen)
 	win.Screen = screen
 	ScreenRef = screen
@@ -5353,16 +5737,13 @@ function BlobMin.new(options)
 
 	local sidebar = new("Frame", { Size = Dim2(0, Metrics.SidebarW, 1, 0) }, root)
 	win.Sidebar = sidebar
-	win.CompactIcon = makeIcon(sidebar, "layout", 18, "Accent", "Background", {
-		AnchorPoint = Vec2(0.5, 0.5), Position = Dim2(0.5, 0, 0, Metrics.SidebarTop / 2),
-	})
-	win.SidebarTitle = label(sidebar, { Text = win.Title, TextSize = 16, Weight = Enum.FontWeight.Bold,
-		RowH = 28, X = Metrics.Pad, Right = Metrics.Pad, Truncate = Enum.TextTruncate.AtEnd })
-	win.SidebarTitle.TextXAlignment = Enum.TextXAlignment.Center
-	win.SidebarTitle:GetPropertyChangedSignal("TextBounds"):Connect(function() win:_layoutHeader() end)
+	win.BrandMark = brandMark(sidebar, 26, 10, 11)
+	win.SidebarTitle = label(sidebar, { Text = "BobloScript", TextSize = 13, Weight = Enum.FontWeight.Bold,
+		X = 43, Y = 8, RowH = 17, Right = 7, Truncate = Enum.TextTruncate.AtEnd })
+	win.LibraryLabel = label(sidebar, { Text = "BlobMin UI", Fg = "InactiveText", X = 43, Y = 25, RowH = 14, TextSize = 11 })
 	win.SidebarScroll = new("ScrollingFrame", {
 		Name = "SidebarScroll", Position = Offset(0, Metrics.SidebarTop),
-		Size = Dim2(1, 0, 1, -(Metrics.SidebarTop + Metrics.Pad + Metrics.SearchH + Metrics.Gap)),
+		Size = Dim2(1, 0, 1, -(Metrics.SidebarTop + Metrics.Pad + (options.LanguageButton == false and 1 or 2) * (Metrics.SearchH + Metrics.Gap))),
 		CanvasSize = Offset(0, 0), ClipsDescendants = true, ScrollingEnabled = false,
 	}, sidebar)
 	win:_addScroll(win.SidebarScroll, sidebar, -4)
@@ -5377,10 +5758,13 @@ function BlobMin.new(options)
 	makeIcon(searchButton, "search", 14, "InactiveText", "Inline", { Position = Offset(6, 6) })
 	win.SearchLabel = label(searchButton, { Fg = "InactiveText", Text = "Search...", X = 30, RowH = Metrics.SearchH - 2, Right = 6 })
 	searchButton.MouseButton1Click:Connect(function() win:OpenSearch() end)
+	if options.LanguageButton ~= false then win:_buildLanguageButton() end
 
 	local content = new("Frame", { Bg = "Tab", Position = Offset(Metrics.SidebarW + 1, 0), Size = Dim2(1, -(Metrics.SidebarW + 1), 1, 0), Radius = Metrics.WindowRadius }, root)
 	win.Content = content
 	new("Frame", { Name = "CornerPatch", Bg = "Tab", Size = Dim2(0, 12, 1, 0) }, content)
+	label(content, { Text = win.ScriptName .. "  ·  BobloScript", TextSize = 12, Weight = Enum.FontWeight.SemiBold,
+		X = Metrics.Pad + 3, RowH = Metrics.LineY, Right = 58, Truncate = Enum.TextTruncate.AtEnd })
 	win.Pages = new("Frame", {
 		Name = "Pages", Position = Offset(0, Metrics.TopBar), Size = Dim2(1, 0, 1, -(Metrics.TopBar + Metrics.Pad)), ClipsDescendants = true,
 	}, content)
@@ -5394,7 +5778,7 @@ function BlobMin.new(options)
 	}, root)
 	win.Controls = controls
 	headerButton(controls, "minus", 0).MouseButton1Click:Connect(function() win:Minimize() end)
-	headerButton(controls, "close", 22, RGB(235, 95, 95)).MouseButton1Click:Connect(function() win:Close() end)
+	headerButton(controls, "close", 22, RGB(235, 95, 95)).MouseButton1Click:Connect(function() win:Minimize() end)
 	win.DragLayer = new("Frame", { Name = "Drag", Size = Dim2(1, 0, 1, 0), ZIndex = 30 }, screen)
 	win.Popups = new("Frame", { Name = "Popups", Size = Dim2(1, 0, 1, 0), ZIndex = 40 }, screen)
 	win.Dropdowns = new("Frame", { Name = "Dropdowns", Size = Dim2(1, 0, 1, 0), ZIndex = 45 }, screen)
@@ -5484,6 +5868,7 @@ function BlobMin.new(options)
 		clock += dt
 		colorClock += dt
 		win:_flushThemeColors(dt)
+		if win.Minimized then win:_pulseIsland(clock) end
         win:_updateTooltip()
         local load = win.Load
 		if load and load.Active and load.Busy == 0 then
