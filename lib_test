@@ -487,154 +487,182 @@ local function refresh(inst, preset)
 end
 
 -- Keep raw strings for callbacks and profile keys. Only translate displayed text.
-local Lang = { code = "en", custom = {}, ru = {
-	["Search..."] = "Поиск…",
-	["No options"] = "Нет вариантов",
-	["No results"] = "Ничего не найдено",
-	["None"] = "Нет",
-	["Settings"] = "Настройки",
-	["Home"] = "Главная",
-	["Main"] = "Основное",
-	["Profiles"] = "Профили",
-	["Configs"] = "Конфигурации",
-	["No configs yet"] = "Нет конфигураций",
-	["Config name"] = "Название профиля",
-	["Create"] = "Создать",
-	["Load"] = "Загрузить",
-	["Delete"] = "Удалить",
-	["Overwrite"] = "Перезаписать",
-	["Export"] = "Экспорт",
-	["Paste config code"] = "Вставьте код профиля",
-	["Autoload"] = "Автозагрузка",
-	["Load on start"] = "Загружать при запуске",
-	["Config"] = "Профиль",
-	["Menu"] = "Меню",
-	["Menu Key"] = "Клавиша меню",
-	["Watermark"] = "Водяной знак",
-	["Hotkey List"] = "Список клавиш",
-	["Hotkeys"] = "Клавиши",
-	["Hotkey"] = "Клавиша",
-	["Key"] = "Клавиша",
-	["Tap"] = "Пуск",
-	["Font"] = "Шрифт",
-	["Text Weight"] = "Толщина шрифта",
-	["Notifications"] = "Уведомления",
-	["Theming"] = "Оформление",
-	["Theme"] = "Тема",
-	["Casing"] = "Регистр",
-	["Background"] = "Фон",
-	["Tab"] = "Вкладка",
-	["Outline"] = "Контур",
-	["Inline"] = "Подложка",
-	["Text"] = "Текст",
-	["Inactive Text"] = "Неактивный текст",
-	["Accent"] = "Акцент",
-	["Element"] = "Элемент",
-	["Gradient"] = "Градиент",
-	["Shadow"] = "Тень",
-	["Hovered Element"] = "При наведении",
-	["Normal"] = "Обычный",
-	["Lower Case"] = "Строчные",
-	["Upper Case"] = "Прописные",
-	["Bold Case"] = "Жирные прописные",
-	["Regular"] = "Обычный",
-	["Medium"] = "Средний",
-	["SemiBold"] = "Полужирный",
-	["Bold"] = "Жирный",
-	["Top Left"] = "Сверху слева",
-	["Top Right"] = "Сверху справа",
-	["Bottom Left"] = "Снизу слева",
-	["Bottom Right"] = "Снизу справа",
-	["Enabled"] = "Включено",
-	["Suffix"] = "Единица",
-	["On Toggle"] = "Нажатие",
-	["On Hold"] = "Удержание",
-	["Reset"] = "Сброс",
-	["Animations"] = "Анимации",
-	["Rainbow"] = "Радуга",
-	["Pulse"] = "Пульс",
-	["Info"] = "Информация",
-	["Warning"] = "Внимание",
-	["Error"] = "Ошибка",
-	["Success"] = "Готово",
-	["Load on Start"] = "Загрузить при запуске",
-	["Enter a config name first."] = "Введите название профиля.",
-	["Could not export that config."] = "Не удалось экспортировать профиль.",
-	["Copied current settings code to clipboard."] = "Код текущих настроек скопирован.",
-	["Clipboard unavailable, code placed in the box below."] = "Буфер недоступен. Код находится в поле ниже.",
-	["Imported config."] = "Профиль импортирован.",
-	["Invalid config code."] = "Некорректный код профиля.",
-	["Clipboard unavailable on this executor."] = "Буфер обмена недоступен.",
-	["Player Info"] = "Игрок",
-	["Game Details"] = "Об игре",
-	["Changelog"] = "История изменений",
-	["Loading..."] = "Загрузка…",
-	["Server Hop"] = "Сменить сервер",
-	["Rejoin"] = "Перезайти",
-	["Copy Job ID"] = "Скопировать Job ID",
-	["Join Job ID"] = "Вход по Job ID",
-	["Paste Job ID"] = "Вставьте Job ID",
-	["Join"] = "Войти",
-	["Job ID copied to clipboard."] = "Job ID скопирован.",
-	["Enter a Job ID first."] = "Введите Job ID.",
-	["You are already in this server."] = "Вы уже на этом сервере.",
-	["Searching for a server..."] = "Поиск сервера…",
-	["Rejoining..."] = "Повторный вход…",
-	["Joining server..."] = "Подключение…",
-	["Could not fetch the server list."] = "Не удалось получить список серверов.",
-	["No open servers found."] = "Нет свободных серверов.",
-	["Teleport failed."] = "Ошибка телепортации.",
-	["A teleport is already in progress."] = "Телепортация уже началась.",
-	["Starting"] = "Запуск",
-	["Ready"] = "Готово",
-	["Downloading icons"] = "Загрузка иконок",
-	["Section"] = "Раздел",
-	["Category"] = "Категория",
-	["Button"] = "Кнопка",
-	["Toggle"] = "Переключатель",
-	["Slider"] = "Ползунок",
-	["Range Slider"] = "Диапазон",
-	["Dropdown"] = "Список",
-	["Textbox"] = "Ввод",
-	["Colorpicker"] = "Цвет",
-	["Keybind"] = "Клавиша",
-	["Label"] = "Подпись",
-	["Paragraph"] = "Текст",
-	["Unload interface"] = "Отключить интерфейс",
-	["Reset island position"] = "Вернуть островок наверх",
-	["Active"] = "Активно",
-	["Open"] = "Открыть",
-	["Tap to open"] = "Нажмите, чтобы открыть",
-	["Creating"] = "Создание",
-	["players"] = "игроков",
-	["BobloScript branding and a separate folder for profiles."] = "Стиль BobloScript и отдельная папка профилей.",
-	["The sidebar and restore button use built-in UI elements."] = "Боковая панель и островок работают без загрузки иконок.",
-	["Created \"%s\"."] = "Профиль «%s» создан.",
-	["Loaded \"%s\"."] = "Профиль «%s» загружен.",
-	["Deleted \"%s\"."] = "Профиль «%s» удалён.",
-	["Overwrote \"%s\"."] = "Профиль «%s» перезаписан.",
-	["Copied \"%s\" code to clipboard."] = "Код профиля «%s» скопирован.",
-	["Autoloaded \"%s\"."] = "Автозагрузка профиля «%s».",
-	["Applied \"%s\" theme."] = "Выбрана тема «%s».",
-	["Set casing to \"%s\"."] = "Регистр изменён на «%s».",
-	["Notifications moved to %s."] = "Положение уведомлений: %s.",
-} }
+local Lang = {
+	code = "en", custom = {},
+	order = { "ru", "en", "pt", "es", "tr", "id" },
+	names = { ru = "Русский", en = "English", pt = "Português", es = "Español", tr = "Türkçe", id = "Indonesia" },
+}
+
+-- Keys are the original English UI strings. Options.Translations can override each language.
+Lang.strings = {
+	["Search..."] = { ru = "Поиск…", pt = "Pesquisar…", es = "Buscar…", tr = "Ara…", id = "Cari…" },
+	["No options"] = { ru = "Нет вариантов", pt = "Sem opções", es = "Sin opciones", tr = "Seçenek yok", id = "Tidak ada opsi" },
+	["No results"] = { ru = "Ничего не найдено", pt = "Nenhum resultado", es = "Sin resultados", tr = "Sonuç bulunamadı", id = "Tidak ada hasil" },
+	["None"] = { ru = "Нет", pt = "Nenhum", es = "Ninguno", tr = "Yok", id = "Tidak ada" },
+	["Settings"] = { ru = "Настройки", pt = "Configurações", es = "Ajustes", tr = "Ayarlar", id = "Pengaturan" },
+	["Home"] = { ru = "Главная", pt = "Início", es = "Inicio", tr = "Ana sayfa", id = "Beranda" },
+	["Main"] = { ru = "Основное", pt = "Principal", es = "Principal", tr = "Genel", id = "Utama" },
+	["Profiles"] = { ru = "Профили", pt = "Perfis", es = "Perfiles", tr = "Profiller", id = "Profil" },
+	["Configs"] = { ru = "Конфигурации", pt = "Configurações salvas", es = "Configuraciones", tr = "Yapılandırmalar", id = "Konfigurasi" },
+	["No configs yet"] = { ru = "Нет конфигураций", pt = "Nenhum perfil salvo", es = "No hay perfiles guardados", tr = "Kayıtlı profil yok", id = "Belum ada profil" },
+	["Config name"] = { ru = "Название профиля", pt = "Nome do perfil", es = "Nombre del perfil", tr = "Profil adı", id = "Nama profil" },
+	["Create"] = { ru = "Создать", pt = "Criar", es = "Crear", tr = "Oluştur", id = "Buat" },
+	["Load"] = { ru = "Загрузить", pt = "Carregar", es = "Cargar", tr = "Yükle", id = "Muat" },
+	["Delete"] = { ru = "Удалить", pt = "Excluir", es = "Eliminar", tr = "Sil", id = "Hapus" },
+	["Overwrite"] = { ru = "Перезаписать", pt = "Sobrescrever", es = "Sobrescribir", tr = "Üzerine yaz", id = "Timpa" },
+	["Export"] = { ru = "Экспорт", pt = "Exportar", es = "Exportar", tr = "Dışa aktar", id = "Ekspor" },
+	["Paste config code"] = { ru = "Вставьте код профиля", pt = "Cole o código do perfil", es = "Pega el código del perfil", tr = "Profil kodunu yapıştır", id = "Tempel kode profil" },
+	["Autoload"] = { ru = "Автозагрузка", pt = "Carga automática", es = "Carga automática", tr = "Otomatik yükleme", id = "Muat otomatis" },
+	["Load on start"] = { ru = "Загружать при запуске", pt = "Carregar ao iniciar", es = "Cargar al iniciar", tr = "Başlangıçta yükle", id = "Muat saat mulai" },
+	["Config"] = { ru = "Профиль", pt = "Perfil", es = "Perfil", tr = "Profil", id = "Profil" },
+	["Menu"] = { ru = "Меню", pt = "Menu", es = "Menú", tr = "Menü", id = "Menu" },
+	["Menu Key"] = { ru = "Клавиша меню", pt = "Tecla do menu", es = "Tecla del menú", tr = "Menü tuşu", id = "Tombol menu" },
+	["Watermark"] = { ru = "Водяной знак", pt = "Marca d’água", es = "Marca de agua", tr = "Filigran", id = "Tanda air" },
+	["Hotkey List"] = { ru = "Список клавиш", pt = "Lista de atalhos", es = "Lista de atajos", tr = "Kısayol listesi", id = "Daftar pintasan" },
+	["Hotkeys"] = { ru = "Клавиши", pt = "Atalhos", es = "Atajos", tr = "Kısayollar", id = "Pintasan" },
+	["Hotkey"] = { ru = "Клавиша", pt = "Atalho", es = "Atajo", tr = "Kısayol", id = "Pintasan" },
+	["Key"] = { ru = "Клавиша", pt = "Tecla", es = "Tecla", tr = "Tuş", id = "Tombol" },
+	["Tap"] = { ru = "Пуск", pt = "Toque", es = "Toca", tr = "Dokun", id = "Ketuk" },
+	["Font"] = { ru = "Шрифт", pt = "Fonte", es = "Fuente", tr = "Yazı tipi", id = "Font" },
+	["Text Weight"] = { ru = "Толщина шрифта", pt = "Espessura da fonte", es = "Grosor de la fuente", tr = "Yazı kalınlığı", id = "Ketebalan font" },
+	["Notifications"] = { ru = "Уведомления", pt = "Notificações", es = "Notificaciones", tr = "Bildirimler", id = "Notifikasi" },
+	["Theming"] = { ru = "Оформление", pt = "Aparência", es = "Apariencia", tr = "Görünüm", id = "Tampilan" },
+	["Theme"] = { ru = "Тема", pt = "Tema", es = "Tema", tr = "Tema", id = "Tema" },
+	["Casing"] = { ru = "Регистр", pt = "Maiúsculas e minúsculas", es = "Mayúsculas y minúsculas", tr = "Harf biçimi", id = "Kapitalisasi" },
+	["Background"] = { ru = "Фон", pt = "Fundo", es = "Fondo", tr = "Arka plan", id = "Latar belakang" },
+	["Tab"] = { ru = "Вкладка", pt = "Aba", es = "Pestaña", tr = "Sekme", id = "Tab" },
+	["Outline"] = { ru = "Контур", pt = "Contorno", es = "Contorno", tr = "Çerçeve", id = "Garis tepi" },
+	["Inline"] = { ru = "Подложка", pt = "Fundo do painel", es = "Fondo del panel", tr = "Panel zemini", id = "Latar panel" },
+	["Text"] = { ru = "Текст", pt = "Texto", es = "Texto", tr = "Metin", id = "Teks" },
+	["Inactive Text"] = { ru = "Неактивный текст", pt = "Texto inativo", es = "Texto inactivo", tr = "Pasif metin", id = "Teks nonaktif" },
+	["Accent"] = { ru = "Акцент", pt = "Destaque", es = "Acento", tr = "Vurgu", id = "Aksen" },
+	["Element"] = { ru = "Элемент", pt = "Elemento", es = "Elemento", tr = "Öğe", id = "Elemen" },
+	["Gradient"] = { ru = "Градиент", pt = "Gradiente", es = "Degradado", tr = "Renk geçişi", id = "Gradasi" },
+	["Shadow"] = { ru = "Тень", pt = "Sombra", es = "Sombra", tr = "Gölge", id = "Bayangan" },
+	["Hovered Element"] = { ru = "При наведении", pt = "Ao passar o mouse", es = "Al pasar el cursor", tr = "Üzerine gelince", id = "Saat disorot" },
+	["Normal"] = { ru = "Обычный", pt = "Normal", es = "Normal", tr = "Normal", id = "Normal" },
+	["Lower Case"] = { ru = "Строчные", pt = "Minúsculas", es = "Minúsculas", tr = "Küçük harf", id = "Huruf kecil" },
+	["Upper Case"] = { ru = "Прописные", pt = "Maiúsculas", es = "Mayúsculas", tr = "Büyük harf", id = "Huruf besar" },
+	["Bold Case"] = { ru = "Жирные прописные", pt = "Maiúsculas em negrito", es = "Mayúsculas en negrita", tr = "Kalın büyük harf", id = "Kapital tebal" },
+	["Regular"] = { ru = "Обычный", pt = "Regular", es = "Normal", tr = "Normal", id = "Reguler" },
+	["Medium"] = { ru = "Средний", pt = "Média", es = "Medio", tr = "Orta", id = "Sedang" },
+	["SemiBold"] = { ru = "Полужирный", pt = "Seminegrito", es = "Seminegrita", tr = "Yarı kalın", id = "Agak tebal" },
+	["Bold"] = { ru = "Жирный", pt = "Negrito", es = "Negrita", tr = "Kalın", id = "Tebal" },
+	["Top Left"] = { ru = "Сверху слева", pt = "Superior esquerdo", es = "Arriba a la izquierda", tr = "Sol üst", id = "Kiri atas" },
+	["Top Right"] = { ru = "Сверху справа", pt = "Superior direito", es = "Arriba a la derecha", tr = "Sağ üst", id = "Kanan atas" },
+	["Bottom Left"] = { ru = "Снизу слева", pt = "Inferior esquerdo", es = "Abajo a la izquierda", tr = "Sol alt", id = "Kiri bawah" },
+	["Bottom Right"] = { ru = "Снизу справа", pt = "Inferior direito", es = "Abajo a la derecha", tr = "Sağ alt", id = "Kanan bawah" },
+	["Enabled"] = { ru = "Включено", pt = "Ativado", es = "Activado", tr = "Etkin", id = "Aktif" },
+	["Suffix"] = { ru = "Единица", pt = "Sufixo", es = "Sufijo", tr = "Son ek", id = "Akhiran" },
+	["On Toggle"] = { ru = "Нажатие", pt = "Alternar", es = "Alternar", tr = "Aç/kapat", id = "Alihkan" },
+	["On Hold"] = { ru = "Удержание", pt = "Segurar", es = "Mantener", tr = "Basılı tut", id = "Tahan" },
+	["Reset"] = { ru = "Сброс", pt = "Redefinir", es = "Restablecer", tr = "Sıfırla", id = "Reset" },
+	["Animations"] = { ru = "Анимации", pt = "Animações", es = "Animaciones", tr = "Animasyonlar", id = "Animasi" },
+	["Rainbow"] = { ru = "Радуга", pt = "Arco-íris", es = "Arcoíris", tr = "Gökkuşağı", id = "Pelangi" },
+	["Pulse"] = { ru = "Пульс", pt = "Pulsar", es = "Pulso", tr = "Nabız", id = "Denyut" },
+	["Info"] = { ru = "Информация", pt = "Informação", es = "Información", tr = "Bilgi", id = "Informasi" },
+	["Warning"] = { ru = "Внимание", pt = "Aviso", es = "Aviso", tr = "Uyarı", id = "Peringatan" },
+	["Error"] = { ru = "Ошибка", pt = "Erro", es = "Error", tr = "Hata", id = "Kesalahan" },
+	["Success"] = { ru = "Готово", pt = "Sucesso", es = "Éxito", tr = "Başarılı", id = "Berhasil" },
+	["Load on Start"] = { ru = "Загрузить при запуске", pt = "Carregar ao iniciar", es = "Cargar al iniciar", tr = "Başlangıçta yükle", id = "Muat saat mulai" },
+	["Enter a config name first."] = { ru = "Введите название профиля.", pt = "Digite o nome do perfil primeiro.", es = "Primero escribe el nombre del perfil.", tr = "Önce bir profil adı girin.", id = "Masukkan nama profil terlebih dahulu." },
+	["Could not export that config."] = { ru = "Не удалось экспортировать профиль.", pt = "Não foi possível exportar o perfil.", es = "No se pudo exportar el perfil.", tr = "Profil dışa aktarılamadı.", id = "Profil gagal diekspor." },
+	["Copied current settings code to clipboard."] = { ru = "Код текущих настроек скопирован.", pt = "Código das configurações atuais copiado.", es = "Código de la configuración actual copiado.", tr = "Geçerli ayar kodu kopyalandı.", id = "Kode pengaturan saat ini disalin." },
+	["Clipboard unavailable, code placed in the box below."] = { ru = "Буфер недоступен. Код находится в поле ниже.", pt = "Área de transferência indisponível. O código está no campo abaixo.", es = "El portapapeles no está disponible. El código está en el campo de abajo.", tr = "Panoya erişilemiyor. Kod aşağıdaki alanda.", id = "Papan klip tidak tersedia. Kode ada di kolom di bawah." },
+	["Imported config."] = { ru = "Профиль импортирован.", pt = "Perfil importado.", es = "Perfil importado.", tr = "Profil içe aktarıldı.", id = "Profil diimpor." },
+	["Invalid config code."] = { ru = "Некорректный код профиля.", pt = "Código de perfil inválido.", es = "Código de perfil no válido.", tr = "Profil kodu geçersiz.", id = "Kode profil tidak valid." },
+	["Clipboard unavailable on this executor."] = { ru = "Буфер обмена недоступен.", pt = "Área de transferência indisponível.", es = "El portapapeles no está disponible.", tr = "Panoya erişilemiyor.", id = "Papan klip tidak tersedia." },
+	["Player Info"] = { ru = "Игрок", pt = "Jogador", es = "Jugador", tr = "Oyuncu bilgileri", id = "Info pemain" },
+	["Game Details"] = { ru = "Об игре", pt = "Detalhes do jogo", es = "Detalles del juego", tr = "Oyun bilgileri", id = "Detail game" },
+	["Changelog"] = { ru = "История изменений", pt = "Atualizações", es = "Historial de cambios", tr = "Değişiklikler", id = "Riwayat perubahan" },
+	["Loading..."] = { ru = "Загрузка…", pt = "Carregando…", es = "Cargando…", tr = "Yükleniyor…", id = "Memuat…" },
+	["Server Hop"] = { ru = "Сменить сервер", pt = "Trocar de servidor", es = "Cambiar de servidor", tr = "Sunucu değiştir", id = "Ganti server" },
+	["Rejoin"] = { ru = "Перезайти", pt = "Entrar novamente", es = "Volver a entrar", tr = "Yeniden katıl", id = "Gabung ulang" },
+	["Copy Job ID"] = { ru = "Скопировать Job ID", pt = "Copiar Job ID", es = "Copiar Job ID", tr = "Job ID kopyala", id = "Salin Job ID" },
+	["Join Job ID"] = { ru = "Вход по Job ID", pt = "Entrar por Job ID", es = "Entrar con Job ID", tr = "Job ID ile katıl", id = "Gabung via Job ID" },
+	["Paste Job ID"] = { ru = "Вставьте Job ID", pt = "Cole o Job ID", es = "Pega el Job ID", tr = "Job ID yapıştır", id = "Tempel Job ID" },
+	["Join"] = { ru = "Войти", pt = "Entrar", es = "Entrar", tr = "Katıl", id = "Gabung" },
+	["Job ID copied to clipboard."] = { ru = "Job ID скопирован.", pt = "Job ID copiado.", es = "Job ID copiado.", tr = "Job ID kopyalandı.", id = "Job ID disalin." },
+	["Enter a Job ID first."] = { ru = "Введите Job ID.", pt = "Digite o Job ID primeiro.", es = "Primero introduce el Job ID.", tr = "Önce Job ID girin.", id = "Masukkan Job ID terlebih dahulu." },
+	["You are already in this server."] = { ru = "Вы уже на этом сервере.", pt = "Você já está neste servidor.", es = "Ya estás en este servidor.", tr = "Zaten bu sunucudasınız.", id = "Kamu sudah berada di server ini." },
+	["Searching for a server..."] = { ru = "Поиск сервера…", pt = "Procurando servidor…", es = "Buscando servidor…", tr = "Sunucu aranıyor…", id = "Mencari server…" },
+	["Rejoining..."] = { ru = "Повторный вход…", pt = "Entrando novamente…", es = "Volviendo a entrar…", tr = "Yeniden bağlanılıyor…", id = "Bergabung kembali…" },
+	["Joining server..."] = { ru = "Подключение…", pt = "Entrando no servidor…", es = "Entrando al servidor…", tr = "Sunucuya bağlanılıyor…", id = "Bergabung ke server…" },
+	["Could not fetch the server list."] = { ru = "Не удалось получить список серверов.", pt = "Não foi possível obter a lista de servidores.", es = "No se pudo obtener la lista de servidores.", tr = "Sunucu listesi alınamadı.", id = "Daftar server gagal dimuat." },
+	["No open servers found."] = { ru = "Нет свободных серверов.", pt = "Nenhum servidor disponível.", es = "No hay servidores disponibles.", tr = "Uygun sunucu bulunamadı.", id = "Tidak ada server yang tersedia." },
+	["Teleport failed."] = { ru = "Ошибка телепортации.", pt = "Falha no teletransporte.", es = "Error de teletransporte.", tr = "Işınlanma başarısız oldu.", id = "Teleportasi gagal." },
+	["A teleport is already in progress."] = { ru = "Телепортация уже началась.", pt = "Já há um teletransporte em andamento.", es = "Ya hay un teletransporte en curso.", tr = "Işınlanma zaten sürüyor.", id = "Teleportasi sedang berlangsung." },
+	["Starting"] = { ru = "Запуск", pt = "Iniciando", es = "Iniciando", tr = "Başlatılıyor", id = "Memulai" },
+	["Ready"] = { ru = "Готово", pt = "Pronto", es = "Listo", tr = "Hazır", id = "Siap" },
+	["Downloading icons"] = { ru = "Загрузка иконок", pt = "Baixando ícones", es = "Descargando iconos", tr = "Simgeler indiriliyor", id = "Mengunduh ikon" },
+	["Section"] = { ru = "Раздел", pt = "Seção", es = "Sección", tr = "Bölüm", id = "Bagian" },
+	["Category"] = { ru = "Категория", pt = "Categoria", es = "Categoría", tr = "Kategori", id = "Kategori" },
+	["Button"] = { ru = "Кнопка", pt = "Botão", es = "Botón", tr = "Düğme", id = "Tombol" },
+	["Toggle"] = { ru = "Переключатель", pt = "Interruptor", es = "Interruptor", tr = "Anahtar", id = "Sakelar" },
+	["Slider"] = { ru = "Ползунок", pt = "Controle deslizante", es = "Deslizador", tr = "Kaydırıcı", id = "Penggeser" },
+	["Range Slider"] = { ru = "Диапазон", pt = "Intervalo", es = "Intervalo", tr = "Aralık", id = "Rentang" },
+	["Dropdown"] = { ru = "Список", pt = "Lista suspensa", es = "Lista desplegable", tr = "Açılır liste", id = "Daftar pilihan" },
+	["Textbox"] = { ru = "Ввод", pt = "Campo de texto", es = "Campo de texto", tr = "Metin kutusu", id = "Kolom teks" },
+	["Colorpicker"] = { ru = "Цвет", pt = "Seletor de cor", es = "Selector de color", tr = "Renk seçici", id = "Pemilih warna" },
+	["Keybind"] = { ru = "Клавиша", pt = "Atalho", es = "Atajo", tr = "Kısayol", id = "Pintasan" },
+	["Label"] = { ru = "Подпись", pt = "Rótulo", es = "Etiqueta", tr = "Etiket", id = "Label" },
+	["Paragraph"] = { ru = "Текст", pt = "Parágrafo", es = "Párrafo", tr = "Paragraf", id = "Paragraf" },
+	["Unload interface"] = { ru = "Отключить интерфейс", pt = "Encerrar interface", es = "Cerrar interfaz", tr = "Arayüzü kapat", id = "Tutup antarmuka" },
+	["Reset island position"] = { ru = "Вернуть островок наверх", pt = "Redefinir posição da ilha", es = "Restablecer posición", tr = "Ada konumunu sıfırla", id = "Reset posisi pulau" },
+	["Active"] = { ru = "Активно", pt = "Ativos", es = "Activos", tr = "Etkin", id = "Aktif" },
+	["Open"] = { ru = "Открыть", pt = "Abrir", es = "Abrir", tr = "Aç", id = "Buka" },
+	["Tap to open"] = { ru = "Нажмите, чтобы открыть", pt = "Toque para abrir", es = "Toca para abrir", tr = "Açmak için dokun", id = "Ketuk untuk membuka" },
+	["Creating"] = { ru = "Создание", pt = "Criando", es = "Creando", tr = "Oluşturuluyor", id = "Membuat" },
+	["players"] = { ru = "игроков", pt = "jogadores", es = "jugadores", tr = "oyuncu", id = "pemain" },
+	["BobloScript branding and a separate folder for profiles."] = { ru = "Стиль BobloScript и отдельная папка профилей.", pt = "Identidade do BobloScript e pasta própria para perfis.", es = "Diseño de BobloScript y carpeta propia para perfiles.", tr = "BobloScript tasarımı ve ayrı profil klasörü.", id = "Desain BobloScript dan folder khusus profil." },
+	["The sidebar and restore button use built-in UI elements."] = { ru = "Боковая панель и островок работают без загрузки иконок.", pt = "A barra lateral e a ilha usam ícones integrados.", es = "La barra lateral y la isla usan iconos integrados.", tr = "Kenar çubuğu ve ada yerleşik simgeleri kullanır.", id = "Bilah sisi dan pulau menggunakan ikon bawaan." },
+	["Created \"%s\"."] = { ru = "Профиль «%s» создан.", pt = "Perfil “%s” criado.", es = "Se creó el perfil «%s».", tr = "“%s” profili oluşturuldu.", id = "Profil “%s” dibuat." },
+	["Loaded \"%s\"."] = { ru = "Профиль «%s» загружен.", pt = "Perfil “%s” carregado.", es = "Se cargó el perfil «%s».", tr = "“%s” profili yüklendi.", id = "Profil “%s” dimuat." },
+	["Deleted \"%s\"."] = { ru = "Профиль «%s» удалён.", pt = "Perfil “%s” excluído.", es = "Se eliminó el perfil «%s».", tr = "“%s” profili silindi.", id = "Profil “%s” dihapus." },
+	["Overwrote \"%s\"."] = { ru = "Профиль «%s» перезаписан.", pt = "Perfil “%s” sobrescrito.", es = "Se sobrescribió el perfil «%s».", tr = "“%s” profilinin üzerine yazıldı.", id = "Profil “%s” ditimpa." },
+	["Copied \"%s\" code to clipboard."] = { ru = "Код профиля «%s» скопирован.", pt = "Código de “%s” copiado.", es = "Código de «%s» copiado.", tr = "“%s” kodu kopyalandı.", id = "Kode “%s” disalin." },
+	["Autoloaded \"%s\"."] = { ru = "Автозагрузка профиля «%s».", pt = "Perfil “%s” carregado automaticamente.", es = "Se cargó «%s» automáticamente.", tr = "“%s” otomatik yüklendi.", id = "Profil “%s” dimuat otomatis." },
+	["Applied \"%s\" theme."] = { ru = "Выбрана тема «%s».", pt = "Tema “%s” aplicado.", es = "Se aplicó el tema «%s».", tr = "“%s” teması uygulandı.", id = "Tema “%s” diterapkan." },
+	["Set casing to \"%s\"."] = { ru = "Регистр изменён на «%s».", pt = "Formato de texto definido como “%s”.", es = "Formato de texto cambiado a «%s».", tr = "Harf biçimi “%s” olarak ayarlandı.", id = "Kapitalisasi diubah ke “%s”." },
+	["Notifications moved to %s."] = { ru = "Положение уведомлений: %s.", pt = "Posição das notificações: %s.", es = "Posición de las notificaciones: %s.", tr = "Bildirim konumu: %s.", id = "Posisi notifikasi: %s." },
+	["Divider"] = { ru = "Разделитель", pt = "Divisor", es = "Separador", tr = "Ayırıcı", id = "Pemisah" },
+	["Listbox"] = { ru = "Список", pt = "Lista", es = "Lista", tr = "Liste", id = "Daftar" },
+	["Profile"] = { ru = "Профиль", pt = "Perfil", es = "Perfil", tr = "Profil", id = "Profil" },
+	["Game"] = { ru = "Игра", pt = "Jogo", es = "Juego", tr = "Oyun", id = "Game" },
+	["Language"] = { ru = "Язык", pt = "Idioma", es = "Idioma", tr = "Dil", id = "Bahasa" },
+}
 
 function Lang.text(raw)
 	if type(raw) ~= "string" then return raw end
 	local dict = Lang.custom[Lang.code]
 	if type(dict) == "table" and type(dict[raw]) == "string" then return dict[raw] end
-	return (Lang.code == "ru" and Lang.ru[raw]) or raw
+	local translations = Lang.strings[raw]
+	return (translations and translations[Lang.code]) or raw
+end
+
+-- Luau's built-in case conversion only covers ASCII. Keep the display spelling
+-- of native language names, and make search tolerant of accents and Turkish I.
+Lang.lower, Lang.upper, Lang.plain = {}, {}, {}
+do
+	local function pairsOf(from, to, target)
+		local mapped, index = {}, 1
+		for letter in string.gmatch(to, utf8.charpattern) do table.insert(mapped, letter) end
+		for letter in string.gmatch(from, utf8.charpattern) do
+			target[letter] = mapped[index]
+			index += 1
+		end
+	end
+	local upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯÁÀÂÃÄÇÉÊÍÑÓÔÕÖÚÜĞŞİ"
+	local lower = "абвгдеёжзийклмнопрстуфхцчшщъыьэюяáàâãäçéêíñóôõöúüğşi"
+	pairsOf(upper, lower, Lang.lower)
+	pairsOf(lower, upper, Lang.upper)
+	Lang.upper["i"], Lang.upper["ı"] = nil, "I"
+	pairsOf("áàâãäçéêíñóôõöúüğşıё", "aaaaaceeinoooouugsiе", Lang.plain)
 end
 
 function Lang.fold(s)
-	-- string.lower only handles ASCII.
-	return (string.lower(s):gsub("[\208\209][\128-\191]", function(ch)
-		local n = utf8.codepoint(ch)
-		if n == 1025 then return "ё" end
-		if n >= 1040 and n <= 1071 then return utf8.char(n + 32) end
-		return ch
-	end))
+	local lowered = string.lower(s):gsub(utf8.charpattern, Lang.lower)
+	return (lowered:gsub(utf8.charpattern, Lang.plain))
 end
 
 function Lang.match(raw, needle)
@@ -644,13 +672,20 @@ end
 function Lang.locale(code)
 	if type(code) ~= "string" then return nil end
 	local short = string.lower(code):match("^%a+")
-	if short == "en" or short == "ru" then return short end
+	if short == "in" then short = "id" end
+	if Lang.names[short] then return short end
 end
 
 local function applyCase(text)
 	text = Lang.text(text)
-	if Casing == "Lower Case" then return string.lower(text) end
-	if Casing == "Upper Case" or Casing == "Bold Case" then return string.upper(text) end
+	if Casing == "Lower Case" then
+		if Lang.code == "tr" then text = text:gsub("I", "ı") end
+		return (string.lower(text):gsub(utf8.charpattern, Lang.lower))
+	end
+	if Casing == "Upper Case" or Casing == "Bold Case" then
+		if Lang.code == "tr" then text = text:gsub("i", "İ") end
+		return (string.upper(text):gsub(utf8.charpattern, Lang.upper))
+	end
 	return text
 end
 
@@ -4399,8 +4434,8 @@ function Window:_layoutHeader()
 		local w = width - 2 * Metrics.Pad
 		self.LanguageButton.Size = Offset(w, Metrics.SearchH)
 		self.LanguageName.Visible = not compact
-		self.LanguageIcon.Root.Visible = not compact
-		self.LanguageCode.Position = Offset(compact and floor((w - 28) / 2) or w - 28, self.LanguageCode.Position.Y.Offset)
+		self.LanguageArrow.Root.Visible = not compact
+		self.LanguageFlag.Position = Offset(compact and floor((w - 21) / 2) or 8, floor((Metrics.SearchH - 14) / 2))
 	end
 	local expanded = width >= Metrics.SidebarMin
 	self.BrandMark.Position = Offset(expanded and 10 or floor((width - 26) / 2), 11)
@@ -5522,6 +5557,7 @@ end
 function Window:_applyFit()
 	local view = self.Screen.AbsoluteSize
 	if view.X <= 0 or view.Y <= 0 then return end
+	if self.LanguageMenu and self.ActivePopup == self.LanguageMenu then self:ClosePopup() end
 	local fit = math.min((view.X - 24) / self.Width, (view.Y - 24) / self.Height, 1)
 	fit = math.clamp(floor(fit * 100) / 100, 0.4, 1)
 	LayerScale = fit
@@ -5661,7 +5697,7 @@ function Window:_reveal()
 	self:_showOverlays()
 end
 
-local BlobMin = { Name = LIBRARY_NAME, DefaultTheme = DEFAULT_THEME, Themes = Themes, ThemeOrder = ThemeOrder, Metrics = Metrics, Fonts = Fonts, NotifyTypes = NotifyTypes }
+local BlobMin = { Name = LIBRARY_NAME, DefaultTheme = DEFAULT_THEME, Languages = table.clone(Lang.names), Themes = Themes, ThemeOrder = ThemeOrder, Metrics = Metrics, Fonts = Fonts, NotifyTypes = NotifyTypes }
 
 -- Language is shared by the live window, just like theme and font.
 function Lang.start(win, options)
@@ -5693,27 +5729,146 @@ end
 function Window:SetLanguage(code)
 	code = Lang.locale(code)
 	if not code or self.Destroyed or self.Closing then return false end
-	if Lang.code == code then return true end
-	self:CloseFloating()
-	Lang.code = code
-	applyTextSettings()
-	self:_languageCaption()
-	self.Search.Dirty = true
-	if self.Minimized then self:_refreshIsland() end
+	if self.LanguageMenu and self.ActivePopup == self.LanguageMenu then self:ClosePopup() end
+	local changed = Lang.code ~= code
+	if changed then
+		self:CloseFloating()
+		Lang.code = code
+		applyTextSettings()
+		self:_languageCaption()
+		self.Search.Dirty = true
+		if self.Minimized then self:_refreshIsland() end
+	end
 	if typeof(writefile) == "function" then
 		pcall(function()
 			ensureFolder(self.ConfigFolder)
 			writefile(self.ConfigFolder .. "/language.txt", code)
 		end)
 	end
-	fire(self.OnLanguageChanged, code)
+	if changed then fire(self.OnLanguageChanged, code) end
 	return true
+end
+
+-- Flag artwork is drawn locally on a 24 x 16 grid. No emoji font or asset request.
+function Lang.flag(parent, code)
+	local root = new("Frame", { Name = "Flag_" .. code, Size = Dim2(1, 0, 1, 0) }, parent)
+	local white, red = RGB(255, 255, 255), RGB(227, 10, 23)
+	local function part(x, y, w, h, color, angle, radius)
+		return new("Frame", {
+			AnchorPoint = Vec2(0.5, 0.5), Position = UDim2.fromScale((x + w / 2) / 24, (y + h / 2) / 16),
+			Size = UDim2.fromScale(w / 24, h / 16), BackgroundTransparency = 0,
+			BackgroundColor3 = color, Rotation = angle or 0, Radius = radius,
+		}, root)
+	end
+	local function base(color) part(0, 0, 24, 16, color) end
+	if code == "ru" then
+		base(white)
+		part(0, 5, 24, 6, RGB(0, 57, 166))
+		part(0, 11, 24, 5, RGB(213, 43, 30))
+	elseif code == "en" then
+		base(white)
+		for i = 0, 12, 2 do part(0, 16 * i / 13, 24, 16 / 13, RGB(178, 34, 52)) end
+		part(0, 0, 11, 9, RGB(60, 59, 110))
+		for y = 2, 6, 4 do
+			for x = 2, 8, 3 do part(x, y, 1.3, 1.3, white) end
+		end
+	elseif code == "pt" then
+		base(RGB(0, 156, 59))
+		for i = 0, 5 do
+			local w = (i + 1) * 3
+			part(12 - w / 2, i + 2, w, 12 - i * 2, RGB(255, 223, 0))
+		end
+		part(8, 4, 8, 8, RGB(0, 39, 118), 0, FULL)
+		part(8.5, 7.5, 7, 1, white, 18)
+	elseif code == "es" then
+		base(RGB(170, 21, 27))
+		part(0, 4, 24, 8, RGB(241, 191, 0))
+		part(5, 6, 3, 4, RGB(170, 21, 27), 0, 1)
+		part(6, 7, 1, 2, white)
+	elseif code == "tr" then
+		base(red)
+		part(4, 3, 10, 10, white, 0, FULL)
+		part(6.5, 4, 8, 8, red, 0, FULL)
+		part(14, 6.5, 3, 3, white, 45)
+		part(14, 6.5, 3, 3, white)
+	elseif code == "id" then
+		base(white)
+		part(0, 0, 24, 8, red)
+	end
+	return root
 end
 
 function Window:_languageCaption()
 	if not self.LanguageButton then return end
-	setText(self.LanguageName, Lang.code == "ru" and "Русский" or "English")
-	setText(self.LanguageCode, string.upper(Lang.code))
+	setText(self.LanguageName, Lang.names[Lang.code])
+	for code, flag in self.LanguageFlags do flag.Visible = code == Lang.code end
+	if self.LanguageMenu then
+		for code, row in self.LanguageMenu.Rows do
+			row.Check.Visible = code == Lang.code
+			refresh(row.Button, false)
+		end
+	end
+end
+
+function Window:_buildLanguageMenu()
+	local rowH = TouchOnly and 42 or 32
+	local width, pad = 204, 6
+	local height = #Lang.order * rowH + 2 * pad
+	local frame, body, controls = self:_popupFrame(width, height)
+	frame.Name = "Languages"
+	body.Size = Offset(width, height)
+	local menu = {
+		Frame = frame, Fader = newFader(frame), Rows = {}, Height = height, Width = width,
+		Scale = new("UIScale", { Scale = 1 }, body),
+	}
+	self.LanguageMenu = menu
+	menu.OnClose = function() animate(self.LanguageArrow.Root, "Rotation", 0, "Fast") end
+	for index, code in Lang.order do
+		local button = new("TextButton", {
+			Name = code, Position = Offset(pad, pad + (index - 1) * rowH),
+			Size = Offset(width - pad * 2, rowH - 2), Radius = Metrics.PillRadius, BackgroundTransparency = 0,
+		}, body)
+		table.insert(controls, button)
+		local hovered = false
+		bind(button, "BackgroundColor3", function()
+			if code == Lang.code then return Current.Background:Lerp(Current.Accent, 0.14) end
+			return hovered and Current.HoveredElement or Current.Background
+		end)
+		hoverable(button, function() hovered = true; refresh(button) end, function() hovered = false; refresh(button) end)
+		local flagBox = new("Frame", { Position = Offset(9, (rowH - 18) / 2), Size = Offset(24, 16) }, button)
+		Lang.flag(flagBox, code)
+		local name = label(button, { X = 43, Right = 28, RowH = rowH - 2, TextSize = 13, Weight = Enum.FontWeight.Medium })
+		Cased[name].Literal = true
+		setText(name, code == "id" and "Bahasa Indonesia" or Lang.names[code])
+		local check = makeIcon(button, "check", 14, "Accent", "Background", {
+			Position = Dim2(1, -23, 0, (rowH - 16) / 2),
+		})
+		menu.Rows[code] = { Button = button, Name = name, Check = check.Root }
+		button.Activated:Connect(function()
+			if self.ActivePopup == menu then self:SetLanguage(code) end
+		end)
+	end
+	self:_languageCaption()
+	return menu
+end
+
+function Window:OpenLanguageMenu()
+	if not self.LanguageButton or not self.Visible or self.Search.Open or self.Closing or self.Destroyed then return end
+	local menu = self.LanguageMenu or self:_buildLanguageMenu()
+	if self.ActivePopup == menu then return end
+	if self.OpenDropdown then self.OpenDropdown:Toggle(false) end
+	local button = self.LanguageButton
+	local p = button.AbsolutePosition
+	-- Preserve finger-sized rows on phones even when the main window is scaled down.
+	local view = self.Screen.AbsoluteSize
+	local scale = math.min(TouchOnly and 1 or LayerScale, (view.X - 16) / menu.Width, (view.Y - 16) / menu.Height)
+	if scale <= 0 then return end
+	menu.Scale.Scale = scale / LayerScale
+	menu.Frame.Size = Offset(math.ceil(menu.Width * menu.Scale.Scale), math.ceil(menu.Height * menu.Scale.Scale))
+	local top = p.Y - menu.Height * scale - Metrics.Gap * LayerScale
+	if self:_openPopup(menu, button, Vec2(p.X, top)) then
+		animate(self.LanguageArrow.Root, "Rotation", 180, "Fast")
+	end
 end
 
 function Window:_buildLanguageButton()
@@ -5724,13 +5879,23 @@ function Window:_buildLanguageButton()
 	}, self.Sidebar)
 	interactive(button, "Inline", "HoveredElement", "Element")
 	self.LanguageButton = button
-	self.LanguageIcon = makeIcon(button, "globe", 14, "Accent", "Inline", { Position = Offset(6, 7) })
-	self.LanguageName = label(button, { TextSize = 12, X = 26, Right = 30, RowH = Metrics.SearchH, Truncate = Enum.TextTruncate.AtEnd })
-	self.LanguageCode = label(button, { Fg = "Accent", TextSize = 11, Weight = Enum.FontWeight.Bold, W = 28, RowH = Metrics.SearchH })
-	self.LanguageCode.TextXAlignment = Enum.TextXAlignment.Center
+	self.LanguageFlag = new("Frame", { Size = Offset(21, 14) }, button)
+	self.LanguageFlags = {}
+	for _, code in Lang.order do
+		self.LanguageFlags[code] = Lang.flag(self.LanguageFlag, code)
+	end
+	self.LanguageName = label(button, { TextSize = 12, X = 36, Right = 19, RowH = Metrics.SearchH, Truncate = Enum.TextTruncate.AtEnd })
+	Cased[self.LanguageName].Literal = true
+	self.LanguageArrow = makeIcon(button, "chevron", 12, "Accent", "Inline", {
+		AnchorPoint = Vec2(0.5, 0.5), Position = Dim2(1, -11, 0.5, 0),
+	})
 	self:_languageCaption()
 	button.Activated:Connect(function()
-		self:SetLanguage(Lang.code == "ru" and "en" or "ru")
+		if self.LanguageMenu and self.ActivePopup == self.LanguageMenu then
+			self:ClosePopup()
+		else
+			self:OpenLanguageMenu()
+		end
 	end)
 end
 
@@ -5866,6 +6031,10 @@ function BlobMin.new(options)
 	win:_makeDraggable(root, holder, function(point) return not win:_overControl(point) end)
 
 	table.insert(win.Connections, UserInputService.InputBegan:Connect(function(input, processed)
+		if win.LanguageMenu and win.ActivePopup == win.LanguageMenu and input.KeyCode == Enum.KeyCode.Escape then
+			win:ClosePopup()
+			return
+		end
 		if isClick(input) then
 			local point = mousePos()
 			local dropdown = win.OpenDropdown
@@ -5876,7 +6045,8 @@ function BlobMin.new(options)
 				end
 				dropdown:Toggle(false)
 			end
-			if win.ActivePopup and not overDropdown and not inside(win.ActivePopup.Frame, point, 6) then
+			if win.ActivePopup and not overDropdown and not inside(win.ActivePopup.Frame, point, 6) and
+				not (win.ActivePopup == win.LanguageMenu and win.LanguageButton and inside(win.LanguageButton, point)) then
 				win:ClosePopup()
 			end
 		end
