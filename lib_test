@@ -5000,7 +5000,7 @@ function Window:BuildSettings(tab)
 		self.ShowWatermark = value
 		if self.Revealed then self.Watermark.Visible = value end
 	end })
-	menu:Toggle({ CountOnIsland = false, Name = "Hotkey List", Default = true, Callback = function(value)
+	menu:Toggle({ CountOnIsland = false, Name = "Hotkey List", Default = self.ShowHotkeys, Callback = function(value)
 		self.ShowHotkeys = value
 		if self.Revealed then self.Hotkeys.Visible = value end
 	end })
@@ -5306,7 +5306,7 @@ function Window:_buildWatermark(options)
 end
 
 function Window:_buildHotkeys()
-	local holder = new("Frame", { Size = Offset(200, 300) }, self.Screen)
+	local holder = new("Frame", { Visible = false, Size = Offset(200, 300) }, self.Screen)
 	local head = new("Frame", {
 		Bg = "Background", Position = Offset(1, 1), Size = Offset(0, 25), AutomaticSize = Enum.AutomaticSize.X,
 		Radius = Metrics.FloatRadius, Border = "Outline", Active = true,
@@ -5682,7 +5682,7 @@ end
 function Window:_showOverlays()
 	self.Revealed = true
 	if self.ShowWatermark then newFader(self.Watermark):Show() end
-	if self.ShowHotkeys ~= false then newFader(self.Hotkeys):Show() end
+	if self.ShowHotkeys then newFader(self.Hotkeys):Show() end
 end
 
 function Window:_reveal()
@@ -5928,7 +5928,7 @@ function BlobMin.new(options)
 		ScriptName = options.Script or options.Title or "BlobMin",
 		ThemeRows = {}, HotkeyEntries = {}, HotkeyOrder = {}, NotifyStack = {}, Connections = {}, Jobs = {}, Moved = {}, PendingThemeKeys = {}, FlagOwners = {},Described = {},
 		ThemeClock = 0, SidebarY = Metrics.FirstCategory, SidebarItems = {}, IndicatorOn = false,
-		Visible = true, ShowWatermark = false, ThemeName = themeName, MenuKey = options.MenuKey or Enum.KeyCode.RightShift,
+		Visible = true, ShowWatermark = false, ShowHotkeys = false, ThemeName = themeName, MenuKey = options.MenuKey or Enum.KeyCode.RightShift,
 		LastPopupTime = 0, DropdownClosedAt = 0,
 	}, Window)
 	Lang.start(win, options)
@@ -6136,7 +6136,6 @@ function BlobMin.new(options)
 	table.insert(win.Jobs, perFrame)
 
 	holder.Visible, win.Visible = false, false
-	win.Hotkeys.Visible = false
 	if options.Loading == false then
 		task.defer(function()
 			if win.Screen.Parent == nil then return end
